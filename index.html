@@ -1,0 +1,3779 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PsiquiFarm Wiki - Informação Psiquiátrica e Farmacológica</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Inter', system-ui, sans-serif; }
+    .fade-in { animation: fadeIn 0.3s ease-out; }
+    .slide-up { animation: slideUp 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .scrollbar-thin::-webkit-scrollbar { width: 6px; }
+    .scrollbar-thin::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 3px; }
+    .scrollbar-thin::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+  <div id="app">
+    <!-- Disclaimer Banner -->
+    <div id="disclaimer-banner" class="bg-amber-50 border-b-2 border-amber-400 px-4 py-3">
+      <div class="max-w-6xl mx-auto flex items-start gap-3">
+        <svg class="w-5 h-5 text-amber-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+        <p class="text-sm text-amber-800">
+          <strong>AVISO IMPORTANTE:</strong> Esta ferramenta é EXCLUSIVAMENTE INFORMATIVA e EDUCACIONAL. 
+          NÃO constitui diagnóstico médico, prescrição ou recomendação de tratamento. 
+          SEMPRE consulte um psiquiatra antes de iniciar, alterar ou interromper qualquer medicação. 
+          <strong>Emergência: CVV 188</strong>
+        </p>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
+      <div class="max-w-6xl mx-auto px-4 py-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3 cursor-pointer" onclick="showHome()">
+            <div class="w-10 h-10 bg-gradient-to-br from-blue-600 to-teal-500 rounded-xl flex items-center justify-center">
+              <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-xl font-bold text-slate-800">PsiquiFarm Wiki</h1>
+              <p class="text-xs text-slate-500">Informação Psiquiátrica Educacional</p>
+            </div>
+          </div>
+          <nav class="flex items-center gap-2">
+            <button onclick="showWiki()" id="nav-wiki" class="px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 text-slate-600">
+              📚 Wiki
+            </button>
+            <button onclick="showConsultation()" id="nav-consultation" class="px-4 py-2 rounded-lg text-sm font-medium transition-all hover:bg-slate-100 text-slate-600">
+              🩺 Consulta Guiada
+            </button>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-8">
+      <!-- Home Section -->
+      <section id="home-section" class="fade-in">
+        <div class="text-center mb-12">
+          <h2 class="text-4xl font-bold text-slate-800 mb-4">Bem-vindo ao PsiquiFarm Wiki</h2>
+          <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+            Plataforma educacional sobre psicofarmacologia para ajudar você a compreender melhor as opções de tratamento psiquiátrico.
+          </p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-6 mb-12">
+          <!-- Wiki Card -->
+          <div onclick="showWiki()" class="bg-white rounded-2xl p-8 border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all cursor-pointer group">
+            <div class="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <span class="text-3xl">📚</span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-3">Wiki de Medicamentos</h3>
+            <p class="text-slate-600 mb-4">
+              Explore informações detalhadas sobre classes de medicamentos psiquiátricos, mecanismos de ação, indicações e efeitos.
+            </p>
+            <ul class="text-sm text-slate-500 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Classes de medicamentos
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Mecanismos de ação
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-blue-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Perfil de efeitos colaterais
+              </li>
+            </ul>
+          </div>
+
+          <!-- Consultation Card -->
+          <div onclick="showConsultation()" class="bg-white rounded-2xl p-8 border border-slate-200 hover:border-teal-300 hover:shadow-lg transition-all cursor-pointer group">
+            <div class="w-16 h-16 bg-teal-100 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <span class="text-3xl">🩺</span>
+            </div>
+            <h3 class="text-2xl font-bold text-slate-800 mb-3">Consulta Guiada</h3>
+            <p class="text-slate-600 mb-4">
+              Responda um questionário interativo para receber informações educacionais personalizadas sobre tratamentos.
+            </p>
+            <ul class="text-sm text-slate-500 space-y-2">
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Questionário interativo
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Análise de sintomas
+              </li>
+              <li class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-teal-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Sugestões informativas
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Emergency Resources -->
+        <div class="bg-gradient-to-r from-red-50 to-rose-50 rounded-2xl p-6 border border-red-200">
+          <h3 class="text-lg font-bold text-red-800 mb-4 flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            Recursos de Ajuda em Crise
+          </h3>
+          <div class="grid md:grid-cols-3 gap-4">
+            <a href="tel:188" class="flex items-center gap-3 bg-white rounded-xl p-4 hover:shadow-md transition-all">
+              <div class="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">CVV - Ligue 188</p>
+                <p class="text-sm text-slate-500">24h, gratuito</p>
+              </div>
+            </a>
+            <a href="https://www.cvv.org.br" target="_blank" class="flex items-center gap-3 bg-white rounded-xl p-4 hover:shadow-md transition-all">
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">Chat CVV</p>
+                <p class="text-sm text-slate-500">cvv.org.br</p>
+              </div>
+            </a>
+            <div class="flex items-center gap-3 bg-white rounded-xl p-4">
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">CAPS</p>
+                <p class="text-sm text-slate-500">Atendimento SUS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Wiki Section -->
+      <section id="wiki-section" class="hidden fade-in">
+        <div class="mb-6 bg-blue-50 border border-blue-200 rounded-xl p-4 text-sm text-blue-900">
+          <p>
+            <strong>Atualização regulatória Brasil:</strong> esta wiki passou a exibir classificação por <strong>tarja</strong>, <strong>lista de controle</strong> e <strong>tipo de receita</strong> no padrão brasileiro. A revisão foi baseada em fontes oficiais e governamentais, incluindo Ministério da Saúde, Sistema de Consultas da Anvisa, Portaria SVS/MS 344/1998 e atualizações recentes da Anvisa para hipnóticos como zolpidem, zopiclona e eszopiclona.
+          </p>
+        </div>
+
+        <!-- Search -->
+        <div class="mb-8">
+          <div class="relative">
+            <input type="text" id="wiki-search" placeholder="Buscar medicamentos, classes, tarjas ou listas regulatórias..." 
+              class="w-full px-5 py-4 pl-12 rounded-xl border border-slate-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-100 outline-none transition-all text-lg"
+              oninput="filterMedications()">
+            <svg class="w-5 h-5 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Class Filter -->
+        <div class="flex flex-wrap gap-2 mb-6" id="class-filters"></div>
+
+        <!-- Medications Grid -->
+        <div id="medications-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+        <!-- Medication Detail Modal -->
+        <div id="medication-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+          <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto scrollbar-thin">
+            <div id="medication-modal-content"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Consultation Section -->
+      <section id="consultation-section" class="hidden fade-in">
+        <div id="consultation-content"></div>
+      </section>
+
+      <!-- Emergency Modal -->
+      <div id="emergency-modal" class="fixed inset-0 bg-black/50 z-[100] hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-6 slide-up">
+          <div class="bg-red-100 rounded-xl p-4 mb-6">
+            <h3 class="text-xl font-bold text-red-800 flex items-center gap-2 mb-2">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+              Sua vida importa
+            </h3>
+            <p class="text-red-700">
+              Identificamos que você pode estar passando por um momento muito difícil. 
+              Antes de continuar, queremos garantir que você tenha acesso a ajuda imediata.
+            </p>
+          </div>
+
+          <div class="space-y-3 mb-6">
+            <a href="tel:188" class="flex items-center gap-4 p-4 rounded-xl bg-gradient-to-r from-red-500 to-rose-500 text-white hover:from-red-600 hover:to-rose-600 transition-all">
+              <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-lg">CVV - Ligue 188</p>
+                <p class="text-white/80 text-sm">Disponível 24 horas, ligação gratuita</p>
+              </div>
+            </a>
+            <a href="https://www.cvv.org.br" target="_blank" class="flex items-center gap-4 p-4 rounded-xl bg-slate-100 hover:bg-slate-200 transition-all">
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                </svg>
+              </div>
+              <div>
+                <p class="font-bold text-slate-800">Chat do CVV</p>
+                <p class="text-slate-500 text-sm">cvv.org.br - Atendimento por chat</p>
+              </div>
+            </a>
+          </div>
+
+          <p class="text-center text-slate-600 mb-4">
+            Você está em um ambiente seguro para conversar ou prefere continuar o questionário?
+          </p>
+
+          <div class="flex gap-3">
+            <button onclick="closeEmergencyModal()" class="flex-1 px-4 py-3 rounded-xl border border-slate-200 font-medium hover:bg-slate-50 transition-all">
+              Continuar Questionário
+            </button>
+            <a href="tel:188" class="flex-1 px-4 py-3 rounded-xl bg-red-500 text-white font-medium hover:bg-red-600 transition-all text-center flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              Ligar CVV
+            </a>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-800 text-white mt-12">
+      <div class="max-w-6xl mx-auto px-4 py-8">
+        <div class="grid md:grid-cols-3 gap-8 mb-8">
+          <div>
+            <h4 class="font-bold mb-3">Sobre</h4>
+            <p class="text-slate-400 text-sm">
+              PsiquiFarm Wiki é uma plataforma educacional sobre psicofarmacologia. 
+              Todo conteúdo é informativo e não substitui consulta médica.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3">Emergência</h4>
+            <ul class="text-slate-400 text-sm space-y-2">
+              <li>CVV: 188 (24h)</li>
+              <li>SAMU: 192</li>
+              <li>CAPS: Procure o mais próximo</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold mb-3">Aviso Legal</h4>
+            <p class="text-slate-400 text-sm">
+              As informações aqui contidas são apenas para fins educacionais. 
+              Sempre consulte um profissional de saúde qualificado.
+            </p>
+          </div>
+        </div>
+        <div class="border-t border-slate-700 pt-6 text-center text-slate-500 text-sm">
+          <p>© 2026 Ambiente de Teste não validado - Wilker Amorim</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // ============================================
+    // MEDICATION DATABASE
+    // ============================================
+    const medications = [
+      // ISRS (Inibidores Seletivos da Recaptação de Serotonina)
+      {
+        id: "fluoxetina",
+        genericName: "Fluoxetina",
+        brandNames: ["Prozac", "Daforin", "Fluxene"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "Inibe seletivamente a recaptação de serotonina, aumentando sua disponibilidade sináptica.",
+          detailed: "Bloqueia o transportador de serotonina (SERT) com alta seletividade, aumentando a neurotransmissão serotoninérgica. Possui longa meia-vida e metabólito ativo.",
+          receptors: ["SERT"],
+          neurotransmitters: ["Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão", "TOC", "Bulimia nervosa"],
+          secondary: ["Transtorno do pânico", "TEPT"],
+          offLabel: ["TPM grave", "Fibromialgia"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Diminuição de compulsões"],
+          sideEffects: {
+            common: ["Náusea", "Insônia", "Cefaleia", "Nervosismo"],
+            occasional: ["Disfunção sexual", "Sudorese", "Tremor"],
+            rare: ["Síndrome serotoninérgica", "Hiponatremia"],
+            serious: ["Ideação suicida (jovens)", "Sangramento"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "6-8 semanas",
+          halfLife: "1-6 dias (com metabólito)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã (pode causar insônia)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Alergia ao fármaco"],
+          precautions: ["Ideação suicida em jovens", "Risco de sangramento"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 4,
+          weightGain: 1,
+          sexualDysfunction: 4,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "sertralina",
+        genericName: "Sertralina",
+        brandNames: ["Zoloft", "Assert", "Tolrest"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "Inibe a recaptação de serotonina com leve ação dopaminérgica.",
+          detailed: "Bloqueio potente do SERT com fraca atividade sobre o transportador de dopamina. Considerado o ISRS mais equilibrado.",
+          receptors: ["SERT", "DAT (fraco)"],
+          neurotransmitters: ["Serotonina", "Dopamina"]
+        },
+        indications: {
+          primary: ["Depressão", "Transtorno do pânico", "TEPT", "TOC", "Fobia social"],
+          secondary: ["TAG"],
+          offLabel: ["Ejaculação precoce", "TPM"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Melhora de memórias traumáticas"],
+          sideEffects: {
+            common: ["Náusea", "Diarreia", "Insônia", "Cefaleia"],
+            occasional: ["Disfunção sexual", "Tremor", "Sudorese"],
+            rare: ["Síndrome serotoninérgica"],
+            serious: ["Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "26 horas",
+          foodInteraction: "Absorção aumentada com alimentos",
+          bestTimeToTake: "Manhã ou noite"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Uso concomitante de pimozida"],
+          precautions: ["Ideação suicida em jovens"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 3,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "escitalopram",
+        genericName: "Escitalopram",
+        brandNames: ["Lexapro", "Exodus", "Reconter"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "Enantiômero S do citalopram, ISRS mais seletivo disponível.",
+          detailed: "Inibição alostérica do SERT com alta afinidade. Considerado o ISRS mais seletivo e com menos interações medicamentosas.",
+          receptors: ["SERT"],
+          neurotransmitters: ["Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão", "TAG"],
+          secondary: ["Transtorno do pânico", "Fobia social", "TOC"],
+          offLabel: ["Sintomas vasomotores da menopausa"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Boa tolerabilidade"],
+          sideEffects: {
+            common: ["Náusea", "Cefaleia", "Insônia"],
+            occasional: ["Disfunção sexual", "Sudorese"],
+            rare: ["Prolongamento QT"],
+            serious: ["Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "27-32 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã ou noite"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Prolongamento QT", "Uso de pimozida"],
+          precautions: ["Idosos", "Hepatopatas"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      // Novos ISRS
+      {
+        id: "paroxetina",
+        genericName: "Paroxetina",
+        brandNames: ["Paxil", "Pondera", "Aropax"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "ISRS com forte ação anticolinérgica e inibitória de recaptação de serotonina.",
+          detailed: "Inibidor potente do SERT com atividade anticolinérgica leve. Também inibe fracamente a recaptação de noradrenalina. Maior risco de síndrome de descontinuação entre os ISRS.",
+          receptors: ["SERT", "Muscarínicos (fraco)"],
+          neurotransmitters: ["Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão", "TAG", "TOC", "Transtorno do pânico", "Fobia social", "TEPT"],
+          secondary: ["Transtorno disfórico pré-menstrual"],
+          offLabel: ["Ejaculação precoce", "Fogachos"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Eficaz para vários transtornos"],
+          sideEffects: {
+            common: ["Náusea", "Sonolência", "Boca seca", "Constipação", "Sudorese"],
+            occasional: ["Disfunção sexual", "Ganho de peso", "Tremor"],
+            rare: ["Síndrome serotoninérgica", "Hiponatremia"],
+            serious: ["Síndrome de descontinuação severa", "Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "6-8 semanas",
+          halfLife: "21 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã ou noite"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Uso de tioridazina", "Uso de pimozida"],
+          precautions: ["Não descontinuar abruptamente", "Risco de sangramento", "Idosos: hiponatremia"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 2,
+          weightGain: 3,
+          sexualDysfunction: 5,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "citalopram",
+        genericName: "Citalopram",
+        brandNames: ["Celexa", "Cipramil", "Procimax"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "ISRS com boa seletividade e perfil de efeitos colaterais favorável.",
+          detailed: "Inibição seletiva do transportador de serotonina. Forma racêmica do escitalopram. Menor potencial de interações medicamentosas que outros ISRS.",
+          receptors: ["SERT"],
+          neurotransmitters: ["Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão"],
+          secondary: ["TAG", "Transtorno do pânico"],
+          offLabel: ["TOC", "TEPT", "TPM"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Boa tolerabilidade"],
+          sideEffects: {
+            common: ["Náusea", "Boca seca", "Sonolência", "Sudorese"],
+            occasional: ["Disfunção sexual", "Insônia", "Tremor"],
+            rare: ["Prolongamento QT", "Hiponatremia"],
+            serious: ["Arritmias em doses altas", "Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-4 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "35 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã ou noite"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Prolongamento QT", "Uso de pimozida"],
+          precautions: ["Dose máxima de 40mg em adultos", "20mg em idosos", "Evitar com medicamentos que prolongam QT"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 3,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "fluvoxamina",
+        genericName: "Fluvoxamina",
+        brandNames: ["Luvox", "Fluvox"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "ISRS com afinidade pelo receptor sigma-1, útil especialmente para TOC.",
+          detailed: "Inibição potente do SERT com agonismo sigma-1, que pode contribuir para efeitos ansiolíticos e neuroprotetores. Perfil único entre os ISRS.",
+          receptors: ["SERT", "Sigma-1"],
+          neurotransmitters: ["Serotonina"]
+        },
+        indications: {
+          primary: ["TOC", "Fobia social"],
+          secondary: ["Depressão", "Transtorno do pânico"],
+          offLabel: ["TEPT", "Transtorno de ansiedade de separação"]
+        },
+        effects: {
+          therapeutic: ["Redução de obsessões e compulsões", "Melhora de ansiedade social"],
+          sideEffects: {
+            common: ["Náusea", "Sonolência", "Insônia", "Cefaleia"],
+            occasional: ["Disfunção sexual", "Sudorese", "Tremor"],
+            rare: ["Síndrome serotoninérgica"],
+            serious: ["Interações medicamentosas significativas", "Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "8-12 semanas para TOC",
+          halfLife: "15-20 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite (causa sonolência)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Uso de tizanidina", "Uso de alosetron"],
+          precautions: ["Múltiplas interações via CYP1A2 e CYP2C19", "Ajustar doses de cafeína e teofilina"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "vilazodona",
+        genericName: "Vilazodona",
+        brandNames: ["Viibryd"],
+        class: "antidepressant",
+        subclass: "ISRS",
+        mechanism: {
+          summary: "ISRS com agonismo parcial 5-HT1A, potencialmente com menos disfunção sexual.",
+          detailed: "Combina inibição do SERT com agonismo parcial do receptor 5-HT1A, podendo ter início de ação mais rápido e menor impacto sexual.",
+          receptors: ["SERT", "5-HT1A (parcial)"],
+          neurotransmitters: ["Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão maior"],
+          secondary: [],
+          offLabel: ["TAG", "TOC"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Potencial de menor disfunção sexual"],
+          sideEffects: {
+            common: ["Diarreia", "Náusea", "Cefaleia", "Tontura"],
+            occasional: ["Insônia", "Boca seca", "Fadiga"],
+            rare: ["Síndrome serotoninérgica"],
+            serious: ["Ideação suicida (jovens)", "Sangramento"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "25 horas",
+          foodInteraction: "DEVE ser tomado com alimentos (aumenta absorção)",
+          bestTimeToTake: "Com refeição principal"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO"],
+          precautions: ["Tomar sempre com alimentos", "Risco de sangramento"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 2,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      // IRSN (Inibidores da Recaptação de Serotonina e Noradrenalina)
+      {
+        id: "venlafaxina",
+        genericName: "Venlafaxina",
+        brandNames: ["Efexor", "Venlift", "Alenthus"],
+        class: "antidepressant",
+        subclass: "IRSN",
+        mechanism: {
+          summary: "Inibe a recaptação de serotonina e noradrenalina de forma dose-dependente.",
+          detailed: "Em doses baixas atua principalmente como ISRS, em doses maiores adiciona efeito noradrenérgico. Não tem ação anticolinérgica significativa.",
+          receptors: ["SERT", "NET"],
+          neurotransmitters: ["Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão", "TAG", "Fobia social", "Transtorno do pânico"],
+          secondary: ["Neuropatia diabética"],
+          offLabel: ["Fogachos", "Fibromialgia", "Enxaqueca profilática"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Melhora de dor", "Aumento de energia"],
+          sideEffects: {
+            common: ["Náusea", "Cefaleia", "Tontura", "Insônia", "Sudorese"],
+            occasional: ["Hipertensão", "Disfunção sexual", "Boca seca"],
+            rare: ["Síndrome de descontinuação severa"],
+            serious: ["Elevação da PA", "Ideação suicida"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "6-8 semanas",
+          halfLife: "5 horas (11h metabólito)",
+          foodInteraction: "Tomar com alimentos",
+          bestTimeToTake: "Manhã (XR: uma vez ao dia)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Hipertensão não controlada"],
+          precautions: ["Monitorar PA regularmente", "Não descontinuar abruptamente"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 4,
+          weightGain: 1,
+          sexualDysfunction: 4,
+          cardiacRisk: 2,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "duloxetina",
+        genericName: "Duloxetina",
+        brandNames: ["Cymbalta", "Velija", "Dual"],
+        class: "antidepressant",
+        subclass: "IRSN",
+        mechanism: {
+          summary: "Inibição balanceada da recaptação de serotonina e noradrenalina.",
+          detailed: "Bloqueio equilibrado de SERT e NET desde doses baixas. Eficaz para dor neuropática e fibromialgia.",
+          receptors: ["SERT", "NET"],
+          neurotransmitters: ["Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão", "TAG", "Dor neuropática diabética", "Fibromialgia"],
+          secondary: ["Dor musculoesquelética crônica"],
+          offLabel: ["Incontinência urinária de esforço"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Alívio de dor crônica", "Redução de ansiedade"],
+          sideEffects: {
+            common: ["Náusea", "Boca seca", "Constipação", "Fadiga"],
+            occasional: ["Sudorese", "Tontura", "Disfunção sexual"],
+            rare: ["Hepatotoxicidade"],
+            serious: ["Síndrome de Stevens-Johnson (raro)"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "12 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã ou dividido"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Hepatopatia grave", "Uso de álcool pesado"],
+          precautions: ["Monitorar função hepática", "Glaucoma de ângulo fechado"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 3,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "desvenlafaxina",
+        genericName: "Desvenlafaxina",
+        brandNames: ["Pristiq", "Desve"],
+        class: "antidepressant",
+        subclass: "IRSN",
+        mechanism: {
+          summary: "Metabólito ativo da venlafaxina com ação dual serotonina-noradrenalina.",
+          detailed: "O-desmetil-venlafaxina. Não requer metabolização hepática para ativação, resultando em menos variabilidade entre pacientes e menos interações medicamentosas.",
+          receptors: ["SERT", "NET"],
+          neurotransmitters: ["Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão maior"],
+          secondary: [],
+          offLabel: ["Fogachos da menopausa", "Dor neuropática", "Fibromialgia"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Aumento de energia", "Alívio de fogachos"],
+          sideEffects: {
+            common: ["Náusea", "Tontura", "Insônia", "Cefaleia", "Sudorese"],
+            occasional: ["Constipação", "Boca seca", "Fadiga"],
+            rare: ["Elevação de PA"],
+            serious: ["Síndrome de descontinuação", "Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "11 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO"],
+          precautions: ["Monitorar PA", "Não descontinuar abruptamente"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 3,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 2,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "levomilnaciprano",
+        genericName: "Levomilnaciprano",
+        brandNames: ["Fetzima"],
+        class: "antidepressant",
+        subclass: "IRSN",
+        mechanism: {
+          summary: "IRSN com maior afinidade pelo transportador de noradrenalina que serotonina.",
+          detailed: "Enantiômero ativo do milnaciprano. Maior seletividade para NET sobre SERT (2:1), diferente de outros IRSN. Pode ser mais ativador.",
+          receptors: ["NET", "SERT"],
+          neurotransmitters: ["Noradrenalina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão maior"],
+          secondary: [],
+          offLabel: ["Fibromialgia", "Fadiga"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Aumento de energia e motivação"],
+          sideEffects: {
+            common: ["Náusea", "Constipação", "Sudorese", "Taquicardia"],
+            occasional: ["Hipertensão", "Retenção urinária", "Disfunção erétil"],
+            rare: ["Glaucoma de ângulo fechado"],
+            serious: ["Crise hipertensiva", "Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "6-8 semanas",
+          halfLife: "12 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã (evitar insônia)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Glaucoma de ângulo fechado não controlado"],
+          precautions: ["Monitorar PA e FC", "Cuidado com retenção urinária em homens"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 4,
+          weightGain: 1,
+          sexualDysfunction: 3,
+          cardiacRisk: 2,
+          cognitiveImpact: "positive"
+        }
+      },
+      // Atípicos
+      {
+        id: "bupropiona",
+        genericName: "Bupropiona",
+        brandNames: ["Wellbutrin", "Zyban", "Bup"],
+        class: "antidepressant",
+        subclass: "Atípico (NDRI)",
+        mechanism: {
+          summary: "Inibe a recaptação de dopamina e noradrenalina, sem ação serotoninérgica.",
+          detailed: "Único antidepressivo que não afeta serotonina. Aumenta dopamina e noradrenalina no córtex pré-frontal. Também bloqueia receptores nicotínicos.",
+          receptors: ["DAT", "NET", "nAChR"],
+          neurotransmitters: ["Dopamina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão", "Cessação tabágica"],
+          secondary: ["TDAH (off-label)", "Transtorno afetivo sazonal"],
+          offLabel: ["Obesidade", "Disfunção sexual induzida por ISRS"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Aumento de energia", "Sem disfunção sexual", "Auxílio em parar de fumar"],
+          sideEffects: {
+            common: ["Insônia", "Boca seca", "Cefaleia", "Náusea"],
+            occasional: ["Agitação", "Tremor", "Sudorese"],
+            rare: ["Convulsões (dose-dependente)"],
+            serious: ["Convulsões", "Reações psicóticas"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "21 horas",
+          foodInteraction: "Evitar com alimentos ricos em tiramina em altas doses",
+          bestTimeToTake: "Manhã (evitar à noite - insônia)"
+        },
+        warnings: {
+          contraindications: ["Epilepsia", "Transtornos alimentares", "Uso de IMAO", "Descontinuação abrupta de álcool/benzodiazepínicos"],
+          precautions: ["Não exceder dose máxima (risco de convulsão)", "Bipolaridade"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 5,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "mirtazapina",
+        genericName: "Mirtazapina",
+        brandNames: ["Remeron", "Menelat"],
+        class: "antidepressant",
+        subclass: "Atípico (NaSSA)",
+        mechanism: {
+          summary: "Antagonista alfa-2 que aumenta noradrenalina e serotonina, com bloqueio de receptores 5-HT2 e 5-HT3.",
+          detailed: "Aumenta neurotransmissão noradrenérgica e serotoninérgica por antagonismo alfa-2. Bloqueia H1 (sedação) e 5-HT2C (apetite).",
+          receptors: ["α2", "5-HT2A", "5-HT2C", "5-HT3", "H1"],
+          neurotransmitters: ["Noradrenalina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão"],
+          secondary: ["Insônia", "Ansiedade"],
+          offLabel: ["Estimulação de apetite", "Náusea refratária", "Prurido"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Melhora do sono", "Aumento do apetite", "Ansiolítico"],
+          sideEffects: {
+            common: ["Sonolência", "Aumento de apetite", "Ganho de peso", "Boca seca"],
+            occasional: ["Tontura", "Edema", "Constipação"],
+            rare: ["Agranulocitose"],
+            serious: ["Síndrome serotoninérgica (com outros serotoninérgicos)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "20-40 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite (causa sedação)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO"],
+          precautions: ["Diabetes (ganho de peso)", "Idosos (sedação)"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 5,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "trazodona",
+        genericName: "Trazodona",
+        brandNames: ["Donaren", "Loredon"],
+        class: "antidepressant",
+        subclass: "Atípico (SARI)",
+        mechanism: {
+          summary: "Antagonista e inibidor da recaptação de serotonina com forte ação sedativa.",
+          detailed: "Bloqueia receptores 5-HT2A/2C e inibe fracamente o SERT. Também antagoniza receptores H1 e alfa-1 adrenérgicos. Ação hipnótica em doses baixas.",
+          receptors: ["5-HT2A", "5-HT2C", "H1", "α1", "SERT (fraco)"],
+          neurotransmitters: ["Serotonina", "Histamina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão", "Insônia"],
+          secondary: ["Ansiedade"],
+          offLabel: ["Insônia em outros transtornos", "Agitação em demência"]
+        },
+        effects: {
+          therapeutic: ["Melhora do sono", "Melhora do humor", "Sem disfunção sexual significativa"],
+          sideEffects: {
+            common: ["Sonolência", "Tontura", "Boca seca", "Cefaleia"],
+            occasional: ["Hipotensão ortostática", "Visão borrada", "Náusea"],
+            rare: ["Priapismo", "Arritmias"],
+            serious: ["Priapismo (emergência médica)", "Síndrome serotoninérgica"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas para depressão",
+          fullEffectTime: "2-4 semanas",
+          halfLife: "5-9 horas",
+          foodInteraction: "Tomar após refeição reduz tontura",
+          bestTimeToTake: "Noite (muito sedativo)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Período de recuperação de IAM"],
+          precautions: ["Priapismo: orientar pacientes masculinos", "Hipotensão ortostática em idosos"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "vortioxetina",
+        genericName: "Vortioxetina",
+        brandNames: ["Brintellix", "Trintellix"],
+        class: "antidepressant",
+        subclass: "Atípico (Multimodal)",
+        mechanism: {
+          summary: "Antidepressivo multimodal com múltiplas ações em receptores de serotonina.",
+          detailed: "Inibe SERT, agonista 5-HT1A, agonista parcial 5-HT1B, antagonista 5-HT1D, 5-HT3 e 5-HT7. Perfil único com potencial benefício cognitivo.",
+          receptors: ["SERT", "5-HT1A", "5-HT1B", "5-HT3", "5-HT7"],
+          neurotransmitters: ["Serotonina", "Noradrenalina", "Dopamina", "Acetilcolina", "Histamina"]
+        },
+        indications: {
+          primary: ["Depressão maior"],
+          secondary: [],
+          offLabel: ["Comprometimento cognitivo na depressão", "TAG"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Melhora cognitiva", "Menos disfunção sexual"],
+          sideEffects: {
+            common: ["Náusea", "Cefaleia", "Tontura", "Constipação"],
+            occasional: ["Vômitos", "Diarreia", "Prurido"],
+            rare: ["Síndrome serotoninérgica"],
+            serious: ["Sangramento", "Ideação suicida (jovens)"]
+          }
+        },
+        practical: {
+          onsetTime: "2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "66 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Qualquer horário consistente"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO"],
+          precautions: ["Náusea frequente no início", "Risco de sangramento"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "agomelatina",
+        genericName: "Agomelatina",
+        brandNames: ["Valdoxan"],
+        class: "antidepressant",
+        subclass: "Atípico (Agonista Melatoninérgico)",
+        mechanism: {
+          summary: "Agonista de melatonina e antagonista 5-HT2C com ação cronobiótica.",
+          detailed: "Agonista dos receptores MT1 e MT2 de melatonina e antagonista 5-HT2C. Ressincroniza ritmos circadianos e melhora arquitetura do sono.",
+          receptors: ["MT1", "MT2", "5-HT2C"],
+          neurotransmitters: ["Melatonina", "Serotonina", "Noradrenalina", "Dopamina"]
+        },
+        indications: {
+          primary: ["Depressão maior"],
+          secondary: [],
+          offLabel: ["Transtorno afetivo sazonal", "Distúrbios do sono"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Melhora do sono", "Sem ganho de peso", "Sem disfunção sexual"],
+          sideEffects: {
+            common: ["Cefaleia", "Tontura", "Náusea"],
+            occasional: ["Sonolência", "Diarreia", "Fadiga"],
+            rare: ["Elevação de transaminases"],
+            serious: ["Hepatotoxicidade", "Ideação suicida"]
+          }
+        },
+        practical: {
+          onsetTime: "2 semanas",
+          fullEffectTime: "6-8 semanas",
+          halfLife: "1-2 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite, ao deitar"
+        },
+        warnings: {
+          contraindications: ["Insuficiência hepática", "Uso de inibidores potentes de CYP1A2"],
+          precautions: ["Monitorar função hepática antes e durante tratamento", "Evitar álcool"],
+          pregnancyCategory: "B"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      // Tricíclicos
+      {
+        id: "amitriptilina",
+        genericName: "Amitriptilina",
+        brandNames: ["Tryptanol", "Amytril", "Neurotrypt"],
+        class: "antidepressant",
+        subclass: "Tricíclico",
+        mechanism: {
+          summary: "Antidepressivo tricíclico com inibição de recaptação de serotonina e noradrenalina.",
+          detailed: "Bloqueia SERT e NET com forte ação anticolinérgica, anti-histamínica e alfa-bloqueadora. Útil para dor crônica e enxaqueca.",
+          receptors: ["SERT", "NET", "H1", "Muscarínicos", "α1"],
+          neurotransmitters: ["Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão", "Dor neuropática", "Profilaxia de enxaqueca"],
+          secondary: ["Fibromialgia", "Insônia"],
+          offLabel: ["Síndrome do intestino irritável", "Cistite intersticial"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Alívio de dor", "Melhora do sono"],
+          sideEffects: {
+            common: ["Boca seca", "Constipação", "Visão borrada", "Sonolência", "Ganho de peso"],
+            occasional: ["Retenção urinária", "Hipotensão ortostática", "Taquicardia"],
+            rare: ["Arritmias", "Convulsões"],
+            serious: ["Cardiotoxicidade em overdose", "Ideação suicida"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "10-28 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite (sedativo)"
+        },
+        warnings: {
+          contraindications: ["IAM recente", "Uso de IMAO", "Glaucoma de ângulo fechado", "Retenção urinária"],
+          precautions: ["ECG antes do início em idosos", "Risco de overdose fatal", "Evitar em doença cardíaca"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 4,
+          sexualDysfunction: 2,
+          cardiacRisk: 4,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "nortriptilina",
+        genericName: "Nortriptilina",
+        brandNames: ["Pamelor"],
+        class: "antidepressant",
+        subclass: "Tricíclico",
+        mechanism: {
+          summary: "Tricíclico com maior seletividade noradrenérgica e menos efeitos anticolinérgicos.",
+          detailed: "Metabólito da amitriptilina com maior afinidade pelo NET que SERT. Menos sedativo e menos anticolinérgico que a amitriptilina.",
+          receptors: ["NET", "SERT (fraco)", "H1", "Muscarínicos (fraco)"],
+          neurotransmitters: ["Noradrenalina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Depressão", "Dor neuropática"],
+          secondary: ["Profilaxia de enxaqueca"],
+          offLabel: ["Cessação tabágica", "TDAH"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Alívio de dor", "Menos sedação que amitriptilina"],
+          sideEffects: {
+            common: ["Boca seca", "Constipação", "Tontura"],
+            occasional: ["Visão borrada", "Retenção urinária", "Ganho de peso"],
+            rare: ["Arritmias"],
+            serious: ["Cardiotoxicidade em overdose"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "28-31 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite ou dividido"
+        },
+        warnings: {
+          contraindications: ["IAM recente", "Uso de IMAO"],
+          precautions: ["Monitorar níveis séricos", "Janela terapêutica estreita"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 2,
+          weightGain: 2,
+          sexualDysfunction: 2,
+          cardiacRisk: 3,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "clomipramina",
+        genericName: "Clomipramina",
+        brandNames: ["Anafranil"],
+        class: "antidepressant",
+        subclass: "Tricíclico",
+        mechanism: {
+          summary: "Tricíclico mais serotoninérgico, padrão-ouro para TOC.",
+          detailed: "Potente inibidor do SERT, mais que outros tricíclicos. Seu metabólito desmetilclomipramina inibe NET. Referência para TOC refratário.",
+          receptors: ["SERT", "NET", "H1", "Muscarínicos", "α1"],
+          neurotransmitters: ["Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["TOC", "Depressão"],
+          secondary: ["Transtorno do pânico", "Cataplexia"],
+          offLabel: ["Ejaculação precoce", "Dor crônica"]
+        },
+        effects: {
+          therapeutic: ["Redução de obsessões e compulsões", "Melhora do humor"],
+          sideEffects: {
+            common: ["Boca seca", "Constipação", "Sonolência", "Sudorese"],
+            occasional: ["Ganho de peso", "Disfunção sexual", "Tremor"],
+            rare: ["Convulsões", "Arritmias"],
+            serious: ["Cardiotoxicidade", "Síndrome serotoninérgica"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "10-12 semanas para TOC",
+          halfLife: "19-37 horas",
+          foodInteraction: "Tomar com alimentos para reduzir náusea",
+          bestTimeToTake: "Noite"
+        },
+        warnings: {
+          contraindications: ["IAM recente", "Uso de IMAO", "Epilepsia não controlada"],
+          precautions: ["Risco de convulsões dose-dependente", "ECG antes do início"],
+          blackBoxWarning: "Risco aumentado de pensamentos suicidas em jovens até 24 anos",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 3,
+          sexualDysfunction: 4,
+          cardiacRisk: 3,
+          cognitiveImpact: "neutral"
+        }
+      },
+      // Ansiolíticos
+      {
+        id: "clonazepam",
+        genericName: "Clonazepam",
+        brandNames: ["Rivotril", "Clonotril"],
+        class: "anxiolytic",
+        subclass: "Benzodiazepínico",
+        mechanism: {
+          summary: "Potencializa a ação do GABA no receptor GABA-A, causando sedação e ansiolise.",
+          detailed: "Liga-se ao sítio benzodiazepínico do receptor GABA-A, aumentando a frequência de abertura do canal de cloro. Ação anticonvulsivante, ansiolítica e relaxante muscular.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Transtorno do pânico", "Epilepsia"],
+          secondary: ["Ansiedade generalizada", "Fobia social"],
+          offLabel: ["Síndrome das pernas inquietas", "Acatisia"]
+        },
+        effects: {
+          therapeutic: ["Alívio rápido de ansiedade", "Controle de pânico", "Anticonvulsivante"],
+          sideEffects: {
+            common: ["Sonolência", "Tontura", "Coordenação prejudicada", "Fadiga"],
+            occasional: ["Depressão", "Amnésia", "Confusão"],
+            rare: ["Reação paradoxal (agitação)"],
+            serious: ["Dependência", "Síndrome de abstinência", "Depressão respiratória"]
+          }
+        },
+        practical: {
+          onsetTime: "30-60 minutos",
+          fullEffectTime: "Imediato para ansiedade aguda",
+          halfLife: "30-40 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme prescrição (dividido ou noite)"
+        },
+        warnings: {
+          contraindications: ["Glaucoma de ângulo fechado", "Insuficiência respiratória grave", "Miastenia gravis"],
+          precautions: ["Risco de dependência", "Não usar com álcool", "Evitar uso prolongado", "Idosos: maior risco de quedas"],
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "alprazolam",
+        genericName: "Alprazolam",
+        brandNames: ["Frontal", "Apraz"],
+        class: "anxiolytic",
+        subclass: "Benzodiazepínico",
+        mechanism: {
+          summary: "Benzodiazepínico de alta potência com ação rápida no receptor GABA-A.",
+          detailed: "Ação ansiolítica potente através da modulação alostérica positiva do receptor GABA-A. Início de ação rápido, meia-vida intermediária.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Transtorno do pânico", "TAG"],
+          secondary: ["Ansiedade situacional"],
+          offLabel: ["Antecipação de pânico"]
+        },
+        effects: {
+          therapeutic: ["Alívio rápido de ansiedade", "Controle de ataques de pânico"],
+          sideEffects: {
+            common: ["Sonolência", "Tontura", "Fadiga", "Dificuldade de concentração"],
+            occasional: ["Depressão", "Boca seca", "Constipação"],
+            rare: ["Reações paradoxais"],
+            serious: ["Dependência grave", "Abstinência potencialmente fatal"]
+          }
+        },
+        practical: {
+          onsetTime: "15-30 minutos",
+          fullEffectTime: "1 hora",
+          halfLife: "11 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme prescrição"
+        },
+        warnings: {
+          contraindications: ["Glaucoma de ângulo fechado", "Uso de cetoconazol/itraconazol"],
+          precautions: ["Alto potencial de dependência", "Abstinência pode ser grave", "Não descontinuar abruptamente"],
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "diazepam",
+        genericName: "Diazepam",
+        brandNames: ["Valium", "Dienpax"],
+        class: "anxiolytic",
+        subclass: "Benzodiazepínico",
+        mechanism: {
+          summary: "Benzodiazepínico de ação longa com propriedades ansiolíticas, relaxantes musculares e anticonvulsivantes.",
+          detailed: "Modulador alostérico positivo do receptor GABA-A. Longa meia-vida com múltiplos metabólitos ativos. Amplo espectro de ação.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Ansiedade", "Espasmos musculares", "Síndrome de abstinência alcoólica"],
+          secondary: ["Convulsões", "Sedação pré-procedimento"],
+          offLabel: ["Síndrome das pernas inquietas"]
+        },
+        effects: {
+          therapeutic: ["Alívio de ansiedade", "Relaxamento muscular", "Anticonvulsivante"],
+          sideEffects: {
+            common: ["Sonolência", "Fadiga", "Ataxia", "Confusão"],
+            occasional: ["Depressão", "Amnésia", "Cefaleia"],
+            rare: ["Reações paradoxais"],
+            serious: ["Dependência", "Depressão respiratória"]
+          }
+        },
+        practical: {
+          onsetTime: "15-45 minutos",
+          fullEffectTime: "1-2 horas",
+          halfLife: "20-100 horas (com metabólitos)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme prescrição"
+        },
+        warnings: {
+          contraindications: ["Miastenia gravis", "Apneia do sono grave", "Insuficiência hepática grave"],
+          precautions: ["Acumula com uso prolongado", "Maior risco em idosos", "Evitar com álcool"],
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "lorazepam",
+        genericName: "Lorazepam",
+        brandNames: ["Lorax", "Ativan"],
+        class: "anxiolytic",
+        subclass: "Benzodiazepínico",
+        mechanism: {
+          summary: "Benzodiazepínico de potência alta e meia-vida intermediária, sem metabólitos ativos.",
+          detailed: "Modulador alostérico positivo do receptor GABA-A. Metabolizado por glucuronidação, sem metabólitos ativos. Seguro em hepatopatas.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Ansiedade", "Insônia", "Estado de mal epiléptico"],
+          secondary: ["Sedação pré-anestésica", "Agitação aguda"],
+          offLabel: ["Náusea e vômitos induzidos por quimioterapia", "Catatonia"]
+        },
+        effects: {
+          therapeutic: ["Alívio rápido de ansiedade", "Sedação", "Anticonvulsivante"],
+          sideEffects: {
+            common: ["Sedação", "Tontura", "Fraqueza", "Instabilidade"],
+            occasional: ["Amnésia", "Confusão", "Depressão"],
+            rare: ["Reações paradoxais"],
+            serious: ["Dependência", "Depressão respiratória"]
+          }
+        },
+        practical: {
+          onsetTime: "20-30 minutos (oral)",
+          fullEffectTime: "2 horas",
+          halfLife: "10-20 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme prescrição"
+        },
+        warnings: {
+          contraindications: ["Glaucoma de ângulo fechado", "Insuficiência respiratória grave"],
+          precautions: ["Preferido em hepatopatas", "Risco de dependência", "Cuidado em idosos"],
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "bromazepam",
+        genericName: "Bromazepam",
+        brandNames: ["Lexotan", "Somalium"],
+        class: "anxiolytic",
+        subclass: "Benzodiazepínico",
+        mechanism: {
+          summary: "Benzodiazepínico ansiolítico de potência intermediária.",
+          detailed: "Modulador alostérico positivo do receptor GABA-A com perfil predominantemente ansiolítico.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Ansiedade", "Tensão"],
+          secondary: ["Somatizações ansiosas"],
+          offLabel: ["Insônia de curto prazo"]
+        },
+        effects: {
+          therapeutic: ["Alívio de ansiedade", "Relaxamento"],
+          sideEffects: {
+            common: ["Sonolência", "Sedação", "Fadiga"],
+            occasional: ["Confusão", "Ataxia", "Cefaleia"],
+            rare: ["Reações paradoxais"],
+            serious: ["Dependência", "Abstinência"]
+          }
+        },
+        practical: {
+          onsetTime: "30-60 minutos",
+          fullEffectTime: "2 horas",
+          halfLife: "12-20 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme prescrição"
+        },
+        warnings: {
+          contraindications: ["Miastenia gravis", "Insuficiência respiratória grave"],
+          precautions: ["Uso de curto prazo preferível", "Cuidado em idosos"],
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "buspirona",
+        genericName: "Buspirona",
+        brandNames: ["Buspar", "Ansitec"],
+        class: "anxiolytic",
+        subclass: "Azapirona",
+        mechanism: {
+          summary: "Ansiolítico não-benzodiazepínico que atua como agonista parcial de serotonina.",
+          detailed: "Agonista parcial do receptor 5-HT1A com antagonismo D2 pré-sináptico. Sem risco de dependência ou sedação significativa.",
+          receptors: ["5-HT1A", "D2 (fraco)"],
+          neurotransmitters: ["Serotonina", "Dopamina"]
+        },
+        indications: {
+          primary: ["TAG"],
+          secondary: [],
+          offLabel: ["Potencialização de antidepressivos", "Disfunção sexual induzida por ISRS"]
+        },
+        effects: {
+          therapeutic: ["Redução de ansiedade crônica", "Sem sedação", "Sem dependência"],
+          sideEffects: {
+            common: ["Tontura", "Cefaleia", "Náusea", "Nervosismo"],
+            occasional: ["Insônia", "Excitação paradoxal"],
+            rare: ["Síndrome serotoninérgica"],
+            serious: ["Muito raros"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "2-3 horas",
+          foodInteraction: "Consistência com refeições",
+          bestTimeToTake: "2-3 vezes ao dia"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Insuficiência hepática ou renal grave"],
+          precautions: ["Não funciona para ansiedade aguda", "Não tratar abstinência de benzodiazepínicos"],
+          pregnancyCategory: "B"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "hidroxizina",
+        genericName: "Hidroxizina",
+        brandNames: ["Hixizine", "Prurizin"],
+        class: "anxiolytic",
+        subclass: "Anti-histamínico",
+        mechanism: {
+          summary: "Anti-histamínico com propriedades ansiolíticas e sedativas.",
+          detailed: "Antagonista do receptor H1 de histamina com ação anticolinérgica. Sem risco de dependência.",
+          receptors: ["H1", "Muscarínicos"],
+          neurotransmitters: ["Histamina", "Acetilcolina"]
+        },
+        indications: {
+          primary: ["Ansiedade", "Prurido"],
+          secondary: ["Sedação pré-operatória"],
+          offLabel: ["Insônia", "Urticária"]
+        },
+        effects: {
+          therapeutic: ["Alívio de ansiedade", "Sedação", "Antiprurido"],
+          sideEffects: {
+            common: ["Sonolência", "Boca seca", "Cefaleia"],
+            occasional: ["Confusão", "Constipação"],
+            rare: ["Prolongamento QT"],
+            serious: ["Arritmias em doses altas"]
+          }
+        },
+        practical: {
+          onsetTime: "15-30 minutos",
+          fullEffectTime: "2 horas",
+          halfLife: "20 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme necessidade ou noite"
+        },
+        warnings: {
+          contraindications: ["Prolongamento QT", "Porfiria"],
+          precautions: ["Cuidado em idosos (anticolinérgico)", "Evitar em doença cardíaca"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "negative"
+        }
+      },
+      // Antipsicóticos
+      {
+        id: "quetiapina",
+        genericName: "Quetiapina",
+        brandNames: ["Seroquel", "Queropax"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Antagonista de múltiplos receptores com perfil sedativo e estabilizador de humor.",
+          detailed: "Antagonismo de D2, 5-HT2A, H1, alfa-1 e alfa-2. Metabólito norquetiapina tem atividade antidepressiva (inibição de NET).",
+          receptors: ["D2", "5-HT2A", "5-HT1A", "H1", "α1", "α2"],
+          neurotransmitters: ["Dopamina", "Serotonina", "Histamina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Transtorno bipolar", "Depressão bipolar"],
+          secondary: ["Adjuvante em depressão unipolar", "Mania"],
+          offLabel: ["Insônia", "Ansiedade", "TEPT"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico", "Estabilizador de humor", "Antidepressivo", "Hipnótico"],
+          sideEffects: {
+            common: ["Sonolência", "Tontura", "Boca seca", "Ganho de peso"],
+            occasional: ["Hipotensão ortostática", "Constipação", "Aumento de apetite"],
+            rare: ["Síndrome metabólica", "Diabetes"],
+            serious: ["Síndrome neuroléptica maligna", "Discinesia tardia"]
+          }
+        },
+        practical: {
+          onsetTime: "Horas para sedação, semanas para efeito antipsicótico",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "6-7 horas",
+          foodInteraction: "Evitar refeições gordurosas (XR)",
+          bestTimeToTake: "Noite (sedação)"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco"],
+          precautions: ["Monitorar glicemia e lipídios", "Idosos com demência: risco de AVC", "Hipotensão ortostática"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 4,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "aripiprazol",
+        genericName: "Aripiprazol",
+        brandNames: ["Abilify", "Aristab"],
+        class: "antipsychotic",
+        subclass: "Atípico (3ª geração)",
+        mechanism: {
+          summary: "Agonista parcial de dopamina e serotonina, estabilizador do sistema dopaminérgico.",
+          detailed: "Agonista parcial D2 e 5-HT1A, antagonista 5-HT2A. Modula o sistema dopaminérgico ao invés de bloqueá-lo completamente.",
+          receptors: ["D2 (parcial)", "5-HT1A (parcial)", "5-HT2A"],
+          neurotransmitters: ["Dopamina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Transtorno bipolar", "Adjuvante em depressão"],
+          secondary: ["Irritabilidade no autismo"],
+          offLabel: ["TOC refratário", "Tourette"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico", "Estabilizador de humor", "Potencializador antidepressivo"],
+          sideEffects: {
+            common: ["Acatisia", "Insônia", "Náusea", "Ansiedade inicial"],
+            occasional: ["Cefaleia", "Tontura", "Constipação"],
+            rare: ["Síndrome neuroléptica maligna"],
+            serious: ["Comportamento compulsivo (jogo, compras)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "75-94 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã (pode ser ativador)"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco"],
+          precautions: ["Monitorar comportamentos compulsivos", "Acatisia pode ser confundida com piora"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência; ideação suicida em jovens",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 3,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "risperidona",
+        genericName: "Risperidona",
+        brandNames: ["Risperdal", "Risperidon"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Antagonista potente de D2 e 5-HT2A com menor risco de SEP que típicos.",
+          detailed: "Bloqueio balanceado de receptores D2 e 5-HT2A. Também bloqueia alfa-1 e H1. Pode elevar prolactina significativamente.",
+          receptors: ["D2", "5-HT2A", "α1", "H1"],
+          neurotransmitters: ["Dopamina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Transtorno bipolar", "Irritabilidade no autismo"],
+          secondary: ["Transtornos de comportamento"],
+          offLabel: ["TOC refratário", "TEPT"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico", "Controle de agitação", "Redução de irritabilidade"],
+          sideEffects: {
+            common: ["Sonolência", "Ganho de peso", "Hiperprolactinemia", "Acatisia"],
+            occasional: ["SEP", "Hipotensão ortostática", "Taquicardia"],
+            rare: ["Discinesia tardia"],
+            serious: ["Síndrome neuroléptica maligna", "AVC em idosos"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "20 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite ou dividido"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco"],
+          precautions: ["Monitorar prolactina", "Idosos com demência: risco de AVC", "Monitorar glicemia"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 1,
+          weightGain: 3,
+          sexualDysfunction: 3,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "olanzapina",
+        genericName: "Olanzapina",
+        brandNames: ["Zyprexa", "Olazap"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Antipsicótico atípico de amplo espectro receptor com alta eficácia e risco metabólico.",
+          detailed: "Antagonismo de D1-4, 5-HT2A/2C, H1, M1-5 e alfa-1. Perfil similar à clozapina mas sem risco de agranulocitose.",
+          receptors: ["D2", "5-HT2A", "5-HT2C", "H1", "M1", "α1"],
+          neurotransmitters: ["Dopamina", "Serotonina", "Histamina", "Acetilcolina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Transtorno bipolar", "Agitação aguda"],
+          secondary: ["Depressão bipolar (com fluoxetina)"],
+          offLabel: ["Anorexia nervosa", "Náusea refratária"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico potente", "Estabilizador de humor", "Antiemético"],
+          sideEffects: {
+            common: ["Ganho de peso significativo", "Sonolência", "Boca seca", "Aumento de apetite"],
+            occasional: ["Hiperglicemia", "Dislipidemia", "Hipotensão"],
+            rare: ["Cetoacidose diabética"],
+            serious: ["Síndrome metabólica", "Síndrome neuroléptica maligna"]
+          }
+        },
+        practical: {
+          onsetTime: "Horas para agitação, semanas para psicose",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "30 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite (sedativo)"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco"],
+          precautions: ["Alto risco metabólico", "Monitorar peso, glicemia, lipídios", "Idosos com demência"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência; risco de hiperglicemia grave",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 5,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "ziprasidona",
+        genericName: "Ziprasidona",
+        brandNames: ["Geodon"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Antipsicótico atípico com menor risco metabólico e ação sobre recaptação de serotonina.",
+          detailed: "Antagonista D2 e 5-HT2A com inibição de recaptação de serotonina e noradrenalina. Agonista parcial 5-HT1A.",
+          receptors: ["D2", "5-HT2A", "5-HT1A", "SERT", "NET"],
+          neurotransmitters: ["Dopamina", "Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Transtorno bipolar"],
+          secondary: ["Agitação aguda (IM)"],
+          offLabel: ["Potencialização antidepressiva"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico", "Estabilizador de humor", "Baixo risco metabólico"],
+          sideEffects: {
+            common: ["Sonolência", "Náusea", "Tontura", "Acatisia"],
+            occasional: ["Prolongamento QT", "SEP"],
+            rare: ["Arritmias"],
+            serious: ["Prolongamento QT (raro mas potencialmente grave)"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "7 horas",
+          foodInteraction: "DEVE ser tomado com alimentos (aumenta absorção em 2x)",
+          bestTimeToTake: "Com refeições, 2x/dia"
+        },
+        warnings: {
+          contraindications: ["Prolongamento QT", "IAM recente", "Insuficiência cardíaca descompensada"],
+          precautions: ["ECG antes do início", "Evitar com medicamentos que prolongam QT"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 3,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "paliperidona",
+        genericName: "Paliperidona",
+        brandNames: ["Invega"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Metabólito ativo da risperidona com liberação prolongada.",
+          detailed: "9-hidroxi-risperidona. Antagonista D2 e 5-HT2A. Disponível em formulações de longa ação (mensal e trimestral).",
+          receptors: ["D2", "5-HT2A", "α1", "H1"],
+          neurotransmitters: ["Dopamina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Transtorno esquizoafetivo"],
+          secondary: [],
+          offLabel: []
+        },
+        effects: {
+          therapeutic: ["Antipsicótico", "Disponível em injetável de longa ação"],
+          sideEffects: {
+            common: ["Acatisia", "Cefaleia", "Sonolência", "Taquicardia"],
+            occasional: ["SEP", "Hiperprolactinemia", "Ganho de peso"],
+            rare: ["Discinesia tardia"],
+            serious: ["Síndrome neuroléptica maligna"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "23 horas (oral)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã"
+        },
+        warnings: {
+          contraindications: ["Alergia à risperidona ou paliperidona"],
+          precautions: ["Ajuste em insuficiência renal", "Monitorar prolactina"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 2,
+          weightGain: 2,
+          sexualDysfunction: 3,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "lurasidona",
+        genericName: "Lurasidona",
+        brandNames: ["Latuda"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Antipsicótico atípico com baixo risco metabólico e potencial antidepressivo.",
+          detailed: "Antagonista D2 e 5-HT2A, agonista parcial 5-HT1A, antagonista 5-HT7. Perfil metabólico favorável.",
+          receptors: ["D2", "5-HT2A", "5-HT1A", "5-HT7"],
+          neurotransmitters: ["Dopamina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Depressão bipolar"],
+          secondary: [],
+          offLabel: ["Depressão unipolar resistente"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico", "Antidepressivo em bipolaridade", "Baixo risco metabólico"],
+          sideEffects: {
+            common: ["Acatisia", "Sonolência", "Náusea", "Parkinsonismo"],
+            occasional: ["Insônia", "Agitação"],
+            rare: ["Discinesia tardia"],
+            serious: ["Síndrome neuroléptica maligna"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "18 horas",
+          foodInteraction: "DEVE ser tomado com alimentos (≥350 kcal)",
+          bestTimeToTake: "Com jantar"
+        },
+        warnings: {
+          contraindications: ["Uso de inibidores fortes de CYP3A4"],
+          precautions: ["Sempre tomar com alimentos", "Ajustar dose com moderadores de CYP3A4"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência",
+          pregnancyCategory: "B"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "clozapina",
+        genericName: "Clozapina",
+        brandNames: ["Leponex"],
+        class: "antipsychotic",
+        subclass: "Atípico (2ª geração)",
+        mechanism: {
+          summary: "Antipsicótico mais eficaz, reservado para esquizofrenia refratária devido ao risco de agranulocitose.",
+          detailed: "Antagonismo fraco de D2, forte de 5-HT2A, D4, H1, M1 e alfa-1. Único aprovado para esquizofrenia resistente e redução de suicídio.",
+          receptors: ["D4", "5-HT2A", "H1", "M1", "α1", "D2 (fraco)"],
+          neurotransmitters: ["Dopamina", "Serotonina", "Histamina", "Acetilcolina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia refratária", "Redução de risco de suicídio em esquizofrenia"],
+          secondary: ["Parkinson com psicose"],
+          offLabel: []
+        },
+        effects: {
+          therapeutic: ["Antipsicótico mais eficaz", "Redução de suicídio", "Mínimo SEP"],
+          sideEffects: {
+            common: ["Hipersalivação", "Ganho de peso", "Sedação", "Taquicardia", "Constipação"],
+            occasional: ["Convulsões", "Febre benigna", "Mioclonias"],
+            rare: ["Agranulocitose", "Miocardite"],
+            serious: ["Agranulocitose (0.5-1%)", "Miocardite", "Cardiomiopatia", "Íleo paralítico"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "3-6 meses",
+          halfLife: "8-12 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Noite (devido sedação)"
+        },
+        warnings: {
+          contraindications: ["Agranulocitose prévia por clozapina", "Epilepsia não controlada", "Mielossupressão"],
+          precautions: ["OBRIGATÓRIO: hemograma semanal por 18 semanas, depois mensal", "Cadastro em programa de monitoramento"],
+          blackBoxWarning: "Agranulocitose grave e potencialmente fatal; miocardite; convulsões; íleo; aumento de mortalidade em idosos",
+          pregnancyCategory: "B"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 5,
+          sexualDysfunction: 1,
+          cardiacRisk: 3,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "haloperidol",
+        genericName: "Haloperidol",
+        brandNames: ["Haldol"],
+        class: "antipsychotic",
+        subclass: "Típico (1ª geração)",
+        mechanism: {
+          summary: "Antipsicótico típico de alta potência com forte bloqueio D2.",
+          detailed: "Antagonista D2 potente com mínima ação em outros receptores. Alta incidência de SEP e hiperprolactinemia.",
+          receptors: ["D2"],
+          neurotransmitters: ["Dopamina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Psicose aguda", "Agitação grave"],
+          secondary: ["Síndrome de Tourette", "Coreia de Huntington"],
+          offLabel: ["Náusea pós-operatória", "Delirium (baixas doses)"]
+        },
+        effects: {
+          therapeutic: ["Antipsicótico potente", "Controle rápido de agitação"],
+          sideEffects: {
+            common: ["SEP (distonia, acatisia, parkinsonismo)", "Sedação"],
+            occasional: ["Hiperprolactinemia", "Prolongamento QT"],
+            rare: ["Síndrome neuroléptica maligna"],
+            serious: ["Discinesia tardia", "Arritmias"]
+          }
+        },
+        practical: {
+          onsetTime: "30-60 minutos (IM)",
+          fullEffectTime: "4-6 semanas (oral crônico)",
+          halfLife: "12-36 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Conforme prescrição"
+        },
+        warnings: {
+          contraindications: ["Parkinsonismo", "Coma", "Depressão grave do SNC"],
+          precautions: ["Alto risco de SEP", "ECG antes de uso IV", "Idosos com demência"],
+          blackBoxWarning: "Aumento de mortalidade em idosos com demência",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 2,
+          cardiacRisk: 3,
+          cognitiveImpact: "negative"
+        }
+      },
+      // Estabilizadores de Humor
+      {
+        id: "litio",
+        genericName: "Carbonato de Lítio",
+        brandNames: ["Carbolitium", "Lithium"],
+        class: "mood-stabilizer",
+        subclass: "Lítio",
+        mechanism: {
+          summary: "Modula segundos mensageiros intracelulares e expressão gênica neuroprotetora.",
+          detailed: "Inibe a inositol monofosfatase e GSK-3beta. Aumenta BDNF e promove neuroproteção. Mecanismo complexo e não completamente elucidado.",
+          receptors: ["Intracelulares"],
+          neurotransmitters: ["Glutamato", "GABA", "Segundos mensageiros"]
+        },
+        indications: {
+          primary: ["Transtorno bipolar (mania e profilaxia)", "Potencialização antidepressiva"],
+          secondary: ["Ciclotimia"],
+          offLabel: ["Depressão unipolar refratária", "Agressividade"]
+        },
+        effects: {
+          therapeutic: ["Estabilização do humor", "Prevenção de episódios", "Redução de suicídio"],
+          sideEffects: {
+            common: ["Tremor", "Poliúria", "Polidipsia", "Ganho de peso", "Náusea"],
+            occasional: ["Hipotireoidismo", "Acne", "Edema"],
+            rare: ["Toxicidade renal", "Arritmias"],
+            serious: ["Intoxicação por lítio", "Diabetes insípido nefrogênico"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "18-24 horas",
+          foodInteraction: "Manter ingesta constante de sódio e hidratação",
+          bestTimeToTake: "Com alimentos, doses divididas ou noite"
+        },
+        warnings: {
+          contraindications: ["Insuficiência renal grave", "Primeiro trimestre da gravidez", "Doença cardíaca grave"],
+          precautions: ["Monitorar litemia regularmente", "Monitorar função renal e tireoidiana", "Cuidado com desidratação"],
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 1,
+          weightGain: 3,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      },
+      {
+        id: "valproato",
+        genericName: "Valproato de Sódio",
+        brandNames: ["Depakene", "Depakote", "Torval"],
+        class: "mood-stabilizer",
+        subclass: "Anticonvulsivante",
+        mechanism: {
+          summary: "Aumenta GABA cerebral e modula canais de sódio.",
+          detailed: "Inibe a degradação do GABA, bloqueia canais de sódio dependentes de voltagem, modula histona deacetilase.",
+          receptors: ["Canais de Na+", "GABA"],
+          neurotransmitters: ["GABA", "Glutamato"]
+        },
+        indications: {
+          primary: ["Transtorno bipolar (mania)", "Epilepsia"],
+          secondary: ["Ciclagem rápida", "Estados mistos"],
+          offLabel: ["Enxaqueca profilática", "Agressividade"]
+        },
+        effects: {
+          therapeutic: ["Estabilização do humor", "Anticonvulsivante", "Controle de mania"],
+          sideEffects: {
+            common: ["Náusea", "Tremor", "Ganho de peso", "Sonolência", "Queda de cabelo"],
+            occasional: ["Alterações hepáticas", "Trombocitopenia"],
+            rare: ["Pancreatite", "Hepatotoxicidade grave"],
+            serious: ["Teratogenicidade grave", "Encefalopatia hiperamonêmica"]
+          }
+        },
+        practical: {
+          onsetTime: "3-5 dias para mania",
+          fullEffectTime: "2-4 semanas",
+          halfLife: "9-16 horas",
+          foodInteraction: "Tomar com alimentos para reduzir náusea",
+          bestTimeToTake: "Com alimentos, doses divididas"
+        },
+        warnings: {
+          contraindications: ["Hepatopatia ativa", "Distúrbios do ciclo da ureia", "Gravidez"],
+          precautions: ["Monitorar função hepática e hemograma", "Mulheres em idade fértil: anticoncepção obrigatória"],
+          blackBoxWarning: "Hepatotoxicidade, teratogenicidade grave, pancreatite",
+          pregnancyCategory: "X"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 1,
+          weightGain: 4,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "lamotrigina",
+        genericName: "Lamotrigina",
+        brandNames: ["Lamictal", "Lamitor", "Neural"],
+        class: "mood-stabilizer",
+        subclass: "Anticonvulsivante",
+        mechanism: {
+          summary: "Estabiliza humor principalmente na fase depressiva do transtorno bipolar.",
+          detailed: "Bloqueia canais de sódio dependentes de voltagem e reduz liberação de glutamato. Mais eficaz para prevenção de depressão que mania.",
+          receptors: ["Canais de Na+"],
+          neurotransmitters: ["Glutamato"]
+        },
+        indications: {
+          primary: ["Transtorno bipolar (manutenção, especialmente depressão)", "Epilepsia"],
+          secondary: [],
+          offLabel: ["Depressão unipolar resistente", "Transtorno de personalidade borderline"]
+        },
+        effects: {
+          therapeutic: ["Prevenção de depressão bipolar", "Anticonvulsivante", "Possível benefício cognitivo"],
+          sideEffects: {
+            common: ["Cefaleia", "Náusea", "Tontura", "Diplopia"],
+            occasional: ["Rash cutâneo", "Insônia", "Tremor"],
+            rare: ["Síndrome de Stevens-Johnson", "Necrólise epidérmica tóxica"],
+            serious: ["Rash grave potencialmente fatal", "Meningite asséptica"]
+          }
+        },
+        practical: {
+          onsetTime: "Semanas (titulação lenta obrigatória)",
+          fullEffectTime: "4-6 semanas após dose alvo",
+          halfLife: "25 horas (15h com valproato, 60h induzido)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Qualquer horário consistente"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco"],
+          precautions: ["TITULAÇÃO LENTA OBRIGATÓRIA", "Reduzir dose com valproato", "Suspender se rash"],
+          blackBoxWarning: "Risco de reações cutâneas graves incluindo Stevens-Johnson e necrólise epidérmica tóxica",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "carbamazepina",
+        genericName: "Carbamazepina",
+        brandNames: ["Tegretol"],
+        class: "mood-stabilizer",
+        subclass: "Anticonvulsivante",
+        mechanism: {
+          summary: "Bloqueador de canais de sódio com eficácia antimaníaca e anticonvulsivante.",
+          detailed: "Bloqueia canais de sódio dependentes de voltagem. Eficaz para mania, estados mistos e ciclagem rápida. Potente indutor enzimático.",
+          receptors: ["Canais de Na+"],
+          neurotransmitters: ["Glutamato"]
+        },
+        indications: {
+          primary: ["Transtorno bipolar (mania)", "Epilepsia", "Neuralgia do trigêmeo"],
+          secondary: ["Estados mistos"],
+          offLabel: ["Abstinência alcoólica", "Dor neuropática"]
+        },
+        effects: {
+          therapeutic: ["Estabilização do humor", "Anticonvulsivante", "Analgesia em neuralgia"],
+          sideEffects: {
+            common: ["Tontura", "Sonolência", "Náusea", "Ataxia"],
+            occasional: ["Diplopia", "Rash", "Hiponatremia"],
+            rare: ["Agranulocitose", "Anemia aplástica"],
+            serious: ["Síndrome de Stevens-Johnson", "DRESS", "Supressão medular"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "2-4 semanas",
+          halfLife: "12-17 horas (autoindução)",
+          foodInteraction: "Tomar com alimentos",
+          bestTimeToTake: "Doses divididas"
+        },
+        warnings: {
+          contraindications: ["Bloqueio AV", "Uso de IMAO", "Porfiria", "Supressão medular"],
+          precautions: ["Testar HLA-B*1502 em asiáticos", "Múltiplas interações medicamentosas", "Monitorar hemograma"],
+          blackBoxWarning: "Reações cutâneas graves; anemia aplástica e agranulocitose",
+          pregnancyCategory: "D"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "oxcarbazepina",
+        genericName: "Oxcarbazepina",
+        brandNames: ["Trileptal"],
+        class: "mood-stabilizer",
+        subclass: "Anticonvulsivante",
+        mechanism: {
+          summary: "Derivado da carbamazepina com melhor perfil de tolerabilidade e menos interações.",
+          detailed: "Bloqueio de canais de sódio através do metabólito licarbazepina. Menos indução enzimática que carbamazepina.",
+          receptors: ["Canais de Na+"],
+          neurotransmitters: ["Glutamato"]
+        },
+        indications: {
+          primary: ["Epilepsia"],
+          secondary: [],
+          offLabel: ["Transtorno bipolar", "Neuralgia do trigêmeo"]
+        },
+        effects: {
+          therapeutic: ["Anticonvulsivante", "Possível estabilização de humor"],
+          sideEffects: {
+            common: ["Tontura", "Sonolência", "Diplopia", "Náusea"],
+            occasional: ["Hiponatremia (mais comum que carbamazepina)", "Rash"],
+            rare: ["Síndrome de Stevens-Johnson"],
+            serious: ["Reações cutâneas graves", "Hiponatremia grave"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 semanas",
+          fullEffectTime: "2-4 semanas",
+          halfLife: "9 horas (metabólito)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Doses divididas"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco ou carbamazepina"],
+          precautions: ["Monitorar sódio", "25% de reação cruzada com alergia à carbamazepina"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "neutral"
+        }
+      },
+      // Hipnóticos
+      {
+        id: "zolpidem",
+        genericName: "Zolpidem",
+        brandNames: ["Stilnox", "Patz"],
+        class: "hypnotic",
+        subclass: "Hipnótico-Z",
+        mechanism: {
+          summary: "Agonista seletivo do receptor GABA-A subtipo alfa-1, induzindo sono.",
+          detailed: "Imidazopiridina com seletividade para subunidade alfa-1 do receptor GABA-A. Menos efeitos amnésicos e de relaxamento muscular que benzodiazepínicos.",
+          receptors: ["GABA-A (α1)"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Insônia de curto prazo"],
+          secondary: [],
+          offLabel: []
+        },
+        effects: {
+          therapeutic: ["Indução rápida do sono", "Manutenção do sono (formulações ER)"],
+          sideEffects: {
+            common: ["Sonolência residual", "Cefaleia", "Tontura"],
+            occasional: ["Amnésia anterógrada", "Pesadelos", "Náusea"],
+            rare: ["Sonambulismo", "Comportamentos complexos durante o sono"],
+            serious: ["Comportamentos perigosos durante o sono (dirigir, comer)", "Reações alérgicas graves"]
+          }
+        },
+        practical: {
+          onsetTime: "15-30 minutos",
+          fullEffectTime: "30-60 minutos",
+          halfLife: "2.5 horas",
+          foodInteraction: "Não tomar com ou após refeição (atrasa absorção)",
+          bestTimeToTake: "Imediatamente antes de deitar"
+        },
+        warnings: {
+          contraindications: ["Miastenia gravis grave", "Apneia do sono grave", "Insuficiência hepática grave"],
+          precautions: ["Usar menor dose eficaz", "Risco de dependência com uso prolongado", "Comportamentos complexos do sono"],
+          blackBoxWarning: "Comportamentos complexos do sono potencialmente fatais",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "zopiclona",
+        genericName: "Zopiclona",
+        brandNames: ["Imovane"],
+        class: "hypnotic",
+        subclass: "Hipnótico-Z",
+        mechanism: {
+          summary: "Ciclopirrolona agonista do receptor GABA-A para indução e manutenção do sono.",
+          detailed: "Agonista não seletivo do receptor GABA-A. Meia-vida mais longa que zolpidem, ajudando na manutenção do sono.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Insônia de curto prazo"],
+          secondary: [],
+          offLabel: []
+        },
+        effects: {
+          therapeutic: ["Indução do sono", "Manutenção do sono"],
+          sideEffects: {
+            common: ["Gosto metálico/amargo", "Boca seca", "Sonolência residual"],
+            occasional: ["Cefaleia", "Tontura", "Náusea"],
+            rare: ["Amnésia", "Comportamentos durante o sono"],
+            serious: ["Dependência", "Reações paradoxais"]
+          }
+        },
+        practical: {
+          onsetTime: "30 minutos",
+          fullEffectTime: "1-2 horas",
+          halfLife: "5 horas",
+          foodInteraction: "Não tomar com refeições pesadas",
+          bestTimeToTake: "Antes de deitar"
+        },
+        warnings: {
+          contraindications: ["Miastenia gravis", "Insuficiência respiratória grave"],
+          precautions: ["Uso curto prazo", "Gosto amargo é comum", "Idosos: dose reduzida"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "eszopiclona",
+        genericName: "Eszopiclona",
+        brandNames: ["Lunesta"],
+        class: "hypnotic",
+        subclass: "Hipnótico-Z",
+        mechanism: {
+          summary: "Enantiômero S da zopiclona com ação hipnótica no receptor GABA-A.",
+          detailed: "Isômero ativo da zopiclona. Pode ser aprovado para uso mais prolongado que outros hipnóticos-Z.",
+          receptors: ["GABA-A"],
+          neurotransmitters: ["GABA"]
+        },
+        indications: {
+          primary: ["Insônia"],
+          secondary: [],
+          offLabel: []
+        },
+        effects: {
+          therapeutic: ["Indução e manutenção do sono", "Aprovado para uso crônico"],
+          sideEffects: {
+            common: ["Gosto desagradável", "Cefaleia", "Sonolência"],
+            occasional: ["Tontura", "Boca seca", "Rash"],
+            rare: ["Comportamentos durante o sono"],
+            serious: ["Dependência", "Reações alérgicas graves"]
+          }
+        },
+        practical: {
+          onsetTime: "30 minutos",
+          fullEffectTime: "1 hora",
+          halfLife: "6 horas",
+          foodInteraction: "Evitar com refeições pesadas ou gordurosas",
+          bestTimeToTake: "Antes de deitar"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco"],
+          precautions: ["Iniciar com dose baixa", "Gosto metálico comum"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 4,
+          activation: 1,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 1,
+          cognitiveImpact: "negative"
+        }
+      },
+      // Estimulantes e TDAH
+      {
+        id: "metilfenidato",
+        genericName: "Metilfenidato",
+        brandNames: ["Ritalina", "Concerta", "Ritalina LA"],
+        class: "stimulant",
+        subclass: "Estimulante",
+        mechanism: {
+          summary: "Psicoestimulante que aumenta dopamina e noradrenalina no córtex pré-frontal.",
+          detailed: "Bloqueia transportadores de dopamina (DAT) e noradrenalina (NET), aumentando neurotransmissão. Melhora atenção e controle de impulsos.",
+          receptors: ["DAT", "NET"],
+          neurotransmitters: ["Dopamina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["TDAH"],
+          secondary: ["Narcolepsia"],
+          offLabel: ["Depressão resistente", "Fadiga em câncer"]
+        },
+        effects: {
+          therapeutic: ["Melhora de atenção", "Redução de hiperatividade", "Redução de impulsividade"],
+          sideEffects: {
+            common: ["Perda de apetite", "Insônia", "Cefaleia", "Nervosismo"],
+            occasional: ["Taquicardia", "Aumento de PA", "Dor abdominal"],
+            rare: ["Psicose", "Episódios maníacos"],
+            serious: ["Eventos cardiovasculares", "Morte súbita (rara)", "Supressão do crescimento"]
+          }
+        },
+        practical: {
+          onsetTime: "30-60 minutos",
+          fullEffectTime: "Imediato para sintomas",
+          halfLife: "2-4 horas (IR), variável (ER)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã (evitar insônia)"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Glaucoma", "Tiques ou Tourette", "Ansiedade grave", "Doença cardiovascular significativa"],
+          precautions: ["Avaliar cardiovascular antes", "Monitorar crescimento em crianças", "Potencial de abuso"],
+          blackBoxWarning: "Alto potencial de abuso; morte súbita relatada em pacientes com doença cardíaca",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 5,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 3,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "lisdexanfetamina",
+        genericName: "Lisdexanfetamina",
+        brandNames: ["Venvanse"],
+        class: "stimulant",
+        subclass: "Estimulante",
+        mechanism: {
+          summary: "Pró-fármaco da dexanfetamina com liberação controlada e menor potencial de abuso.",
+          detailed: "Convertida em dexanfetamina no organismo. Libera dopamina e noradrenalina. Perfil de ação mais suave e prolongado.",
+          receptors: ["DAT", "NET", "VMAT2"],
+          neurotransmitters: ["Dopamina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["TDAH", "Transtorno de compulsão alimentar"],
+          secondary: [],
+          offLabel: ["Depressão resistente"]
+        },
+        effects: {
+          therapeutic: ["Melhora de atenção", "Controle de compulsão alimentar", "Ação prolongada"],
+          sideEffects: {
+            common: ["Perda de apetite", "Insônia", "Boca seca", "Ansiedade"],
+            occasional: ["Taquicardia", "Irritabilidade", "Cefaleia"],
+            rare: ["Psicose", "Mania"],
+            serious: ["Eventos cardiovasculares", "Fenômeno de Raynaud"]
+          }
+        },
+        practical: {
+          onsetTime: "1-2 horas",
+          fullEffectTime: "1-2 horas, dura 12-14 horas",
+          halfLife: "10-12 horas (dexanfetamina liberada)",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Doença cardiovascular", "Hipertireoidismo", "Glaucoma"],
+          precautions: ["Monitorar PA e FC", "Avaliar cardiovascular", "Substância controlada"],
+          blackBoxWarning: "Alto potencial de abuso; eventos cardiovasculares graves possíveis",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 5,
+          weightGain: 1,
+          sexualDysfunction: 1,
+          cardiacRisk: 3,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "atomoxetina",
+        genericName: "Atomoxetina",
+        brandNames: ["Strattera", "Atentah"],
+        class: "stimulant",
+        subclass: "Não-estimulante",
+        mechanism: {
+          summary: "Inibidor seletivo da recaptação de noradrenalina, não-estimulante para TDAH.",
+          detailed: "Bloqueia seletivamente NET, aumentando noradrenalina no córtex pré-frontal. Também aumenta dopamina pré-frontal indiretamente. Sem potencial de abuso.",
+          receptors: ["NET"],
+          neurotransmitters: ["Noradrenalina", "Dopamina (indiretamente no CPF)"]
+        },
+        indications: {
+          primary: ["TDAH"],
+          secondary: [],
+          offLabel: ["Depressão", "Ansiedade comórbida com TDAH"]
+        },
+        effects: {
+          therapeutic: ["Melhora de atenção", "Sem potencial de abuso", "Ação 24 horas"],
+          sideEffects: {
+            common: ["Náusea", "Boca seca", "Perda de apetite", "Constipação"],
+            occasional: ["Insônia", "Fadiga", "Tontura", "Disfunção sexual"],
+            rare: ["Ideação suicida", "Hepatotoxicidade"],
+            serious: ["Pensamentos suicidas em jovens", "Lesão hepática grave (rara)"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas para efeito pleno",
+          fullEffectTime: "4-6 semanas",
+          halfLife: "5 horas",
+          foodInteraction: "Pode ser tomado com ou sem alimentos",
+          bestTimeToTake: "Manhã ou dividido"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "Glaucoma de ângulo fechado", "Feocromocitoma"],
+          precautions: ["Monitorar PA e FC", "Risco de ideação suicida em jovens", "Hepatotoxicidade rara"],
+          blackBoxWarning: "Risco aumentado de ideação suicida em crianças e adolescentes",
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 1,
+          activation: 2,
+          weightGain: 1,
+          sexualDysfunction: 2,
+          cardiacRisk: 2,
+          cognitiveImpact: "positive"
+        }
+      },
+      {
+        id: "imipramina",
+        genericName: "Imipramina",
+        brandNames: ["Tofranil"],
+        class: "antidepressant",
+        subclass: "Tricíclico",
+        mechanism: {
+          summary: "Antidepressivo tricíclico com bloqueio da recaptação de serotonina e noradrenalina.",
+          detailed: "Inibe SERT e NET e também antagoniza receptores muscarínicos, histamínicos H1 e alfa-1, o que contribui para eficácia antidepressiva e maior carga de efeitos adversos anticolinérgicos.",
+          receptors: ["SERT", "NET", "M1", "H1", "alfa-1"],
+          neurotransmitters: ["Serotonina", "Noradrenalina"]
+        },
+        indications: {
+          primary: ["Depressão", "Enurese noturna"],
+          secondary: ["Transtorno do pânico"],
+          offLabel: ["Dor crônica", "Ansiedade refratária"]
+        },
+        effects: {
+          therapeutic: ["Melhora do humor", "Redução de ansiedade", "Efeito sedativo moderado"],
+          sideEffects: {
+            common: ["Boca seca", "Constipação", "Sonolência", "Visão turva"],
+            occasional: ["Ganho de peso", "Tontura", "Retenção urinária"],
+            rare: ["Hipomania", "Convulsões"],
+            serious: ["Arritmias", "Toxicidade em overdose"]
+          }
+        },
+        practical: {
+          onsetTime: "2-4 semanas",
+          fullEffectTime: "4-8 semanas",
+          halfLife: "8-20 horas",
+          foodInteraction: "Pode ser tomado com alimentos se houver desconforto gástrico",
+          bestTimeToTake: "Noite"
+        },
+        warnings: {
+          contraindications: ["Uso de IMAO", "IAM recente", "Glaucoma de ângulo fechado", "Retenção urinária"],
+          precautions: ["Risco cardíaco e anticolinérgico", "Maior toxicidade em overdose", "Cautela em idosos"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 3,
+          activation: 2,
+          weightGain: 3,
+          sexualDysfunction: 2,
+          cardiacRisk: 4,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "clorpromazina",
+        genericName: "Clorpromazina",
+        brandNames: ["Amplictil"],
+        class: "antipsychotic",
+        subclass: "Típico",
+        mechanism: {
+          summary: "Antipsicótico típico de baixa potência com forte efeito sedativo.",
+          detailed: "Antagoniza receptores dopaminérgicos D2 e também receptores histamínicos, muscarínicos e alfa-adrenérgicos, resultando em efeito antipsicótico, sedação e alta carga de efeitos adversos autonômicos.",
+          receptors: ["D2", "H1", "M1", "alfa-1"],
+          neurotransmitters: ["Dopamina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Agitação psicomotora", "Quadros psicóticos agudos"],
+          secondary: ["Mania", "Náuseas e vômitos refratários"],
+          offLabel: ["Soluços incoercíveis", "Sedação em contexto hospitalar"]
+        },
+        effects: {
+          therapeutic: ["Redução de delírios e alucinações", "Sedação intensa", "Controle de agitação"],
+          sideEffects: {
+            common: ["Sonolência", "Hipotensão ortostática", "Boca seca", "Constipação"],
+            occasional: ["Ganho de peso", "Discinesia", "Hiperprolactinemia"],
+            rare: ["Colestase", "Fotossensibilidade"],
+            serious: ["Síndrome neuroléptica maligna", "Discinesia tardia", "Prolongamento de QT"]
+          }
+        },
+        practical: {
+          onsetTime: "Horas a dias para sedação; semanas para efeito antipsicótico",
+          fullEffectTime: "2-6 semanas",
+          halfLife: "16-30 horas",
+          foodInteraction: "Pode ser tomado com alimentos",
+          bestTimeToTake: "Noite ou conforme prescrição"
+        },
+        warnings: {
+          contraindications: ["Coma", "Depressão grave do SNC", "Alergia às fenotiazinas"],
+          precautions: ["Alto potencial sedativo", "Monitorar pressão arterial", "Cautela em idosos"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 3,
+          sexualDysfunction: 2,
+          cardiacRisk: 3,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "levomepromazina",
+        genericName: "Levomepromazina",
+        brandNames: ["Neozine", "Levozine"],
+        class: "antipsychotic",
+        subclass: "Típico",
+        mechanism: {
+          summary: "Fenotiazina de baixa potência, muito sedativa, com efeito antipsicótico e ansiolítico.",
+          detailed: "Age principalmente por antagonismo dopaminérgico D2 associado a forte antagonismo histamínico e muscarínico, produzindo sedação intensa e importante ação calmante.",
+          receptors: ["D2", "H1", "M1", "alfa-1"],
+          neurotransmitters: ["Dopamina"]
+        },
+        indications: {
+          primary: ["Psicoses", "Agitação grave", "Necessidade de sedação em contexto psiquiátrico"],
+          secondary: ["Ansiedade intensa", "Dor em cuidados paliativos"],
+          offLabel: ["Insônia grave em contexto clínico selecionado"]
+        },
+        effects: {
+          therapeutic: ["Sedação intensa", "Redução de agitação", "Ação antipsicótica"],
+          sideEffects: {
+            common: ["Sonolência", "Boca seca", "Tontura", "Hipotensão ortostática"],
+            occasional: ["Constipação", "Ganho de peso", "Rigidez"],
+            rare: ["Convulsões", "Icterícia colestática"],
+            serious: ["Síndrome neuroléptica maligna", "Discinesia tardia", "Depressão respiratória em uso inadequado"]
+          }
+        },
+        practical: {
+          onsetTime: "Horas para sedação",
+          fullEffectTime: "Dias a semanas conforme objetivo clínico",
+          halfLife: "15-30 horas",
+          foodInteraction: "Pode ser tomado com alimentos",
+          bestTimeToTake: "Noite"
+        },
+        warnings: {
+          contraindications: ["Coma", "Depressão grave do SNC", "Alergia às fenotiazinas"],
+          precautions: ["Sedação muito pronunciada", "Cautela em idosos e em hipotensão", "Evitar álcool"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 5,
+          activation: 1,
+          weightGain: 3,
+          sexualDysfunction: 2,
+          cardiacRisk: 3,
+          cognitiveImpact: "negative"
+        }
+      },
+      {
+        id: "asenapina",
+        genericName: "Asenapina",
+        brandNames: ["Saphris", "Sycrest"],
+        class: "antipsychotic",
+        subclass: "Atípico",
+        mechanism: {
+          summary: "Antipsicótico atípico com antagonismo serotoninérgico e dopaminérgico.",
+          detailed: "Antagoniza múltiplos receptores, com destaque para 5-HT2A e D2. Possui formulação sublingual e perfil metabólico geralmente mais favorável do que alguns atípicos mais sedativos.",
+          receptors: ["D2", "5-HT2A", "5-HT2C", "H1", "alfa-1"],
+          neurotransmitters: ["Dopamina", "Serotonina"]
+        },
+        indications: {
+          primary: ["Esquizofrenia", "Episódios de mania no transtorno bipolar"],
+          secondary: ["Manutenção do transtorno bipolar"],
+          offLabel: ["Agitação em contexto bipolar selecionado"]
+        },
+        effects: {
+          therapeutic: ["Redução de sintomas psicóticos", "Controle de mania", "Ação sublingual útil em algumas situações"],
+          sideEffects: {
+            common: ["Sonolência", "Acatisia", "Hipoestesia oral", "Tontura"],
+            occasional: ["Ganho de peso", "Ansiedade", "Rigidez"],
+            rare: ["Convulsões", "Disfagia"],
+            serious: ["Síndrome neuroléptica maligna", "Discinesia tardia", "Hipersensibilidade"]
+          }
+        },
+        practical: {
+          onsetTime: "Dias",
+          fullEffectTime: "2-6 semanas",
+          halfLife: "24 horas",
+          foodInteraction: "Evitar comer ou beber por 10 minutos após uso sublingual",
+          bestTimeToTake: "Conforme prescrição; frequentemente à noite"
+        },
+        warnings: {
+          contraindications: ["Alergia ao fármaco", "Doença hepática grave"],
+          precautions: ["Uso exclusivamente sublingual", "Monitorar sonolência e acatisia"],
+          pregnancyCategory: "C"
+        },
+        clinicalProfile: {
+          sedation: 2,
+          activation: 2,
+          weightGain: 2,
+          sexualDysfunction: 1,
+          cardiacRisk: 2,
+          cognitiveImpact: "neutral"
+        }
+      }
+    ];
+
+    const brazilRegulatorySources = {
+      tarjas: "Ministério da Saúde (gov.br) sobre significado das tarjas e Sistema de Consultas da Anvisa",
+      portaria344: "Portaria SVS/MS 344/1998 e atualizações da Anvisa sobre controle especial",
+      zolpidem2024: "Anvisa 2024: alteração do controle do zolpidem para Notificação de Receita B",
+      hipnoticos2024: "RDC 877/2024 e RDC 784/2023 para hipnóticos sujeitos a controle especial"
+    };
+
+    function buildBrazilianRegulatoryProfile(med) {
+      const redControlled = {
+        tarja: "vermelha",
+        list: "C1",
+        prescription: "Receita de Controle Especial em 2 vias",
+        retention: "Com retenção de receita",
+        summary: "Medicamento sujeito a controle especial no Brasil.",
+        source: brazilRegulatorySources.portaria344
+      };
+
+      const redPrescription = {
+        tarja: "vermelha",
+        list: "prescrição",
+        prescription: "Venda sob prescrição médica",
+        retention: "A retenção pode variar conforme a apresentação registrada",
+        summary: "Medicamento de venda sob prescrição médica no Brasil.",
+        source: brazilRegulatorySources.tarjas
+      };
+
+      const blackB1 = {
+        tarja: "preta",
+        list: "B1",
+        prescription: "Notificação de Receita B (azul)",
+        retention: "Receita retida na farmácia",
+        summary: "Psicotrópico sujeito a controle especial mais restrito.",
+        source: brazilRegulatorySources.portaria344
+      };
+
+      const blackA3 = {
+        tarja: "preta",
+        list: "A3",
+        prescription: "Notificação de Receita A",
+        retention: "Receita retida na farmácia",
+        summary: "Psicotrópico com controle especial de alto rigor no Brasil.",
+        source: brazilRegulatorySources.portaria344
+      };
+
+      const benzodiazepines = ["clonazepam", "alprazolam", "diazepam", "lorazepam", "bromazepam"];
+      const strictHypnotics = ["zolpidem", "zopiclona", "eszopiclona"];
+      const stimulantsA3 = ["metilfenidato", "lisdexanfetamina"];
+
+      if (benzodiazepines.includes(med.id)) {
+        return blackB1;
+      }
+
+      if (stimulantsA3.includes(med.id)) {
+        return blackA3;
+      }
+
+      if (med.id === "atomoxetina") {
+        return {
+          ...redControlled,
+          summary: "No enquadramento brasileiro atual, a atomoxetina está sujeita a controle especial com receita em 2 vias.",
+          source: "Portaria 344 atualizada / bases governamentais de consulta pública"
+        };
+      }
+
+      if (med.id === "hidroxizina") {
+        return redPrescription;
+      }
+
+      if (med.id === "zolpidem") {
+        return {
+          ...blackB1,
+          summary: "Desde 2024, o zolpidem passou a exigir Notificação de Receita B em todas as concentrações.",
+          note: "Embalagens antigas com tarja vermelha circularam por período de transição regulatória, mas a referência atual é tarja preta.",
+          source: brazilRegulatorySources.zolpidem2024
+        };
+      }
+
+      if (med.id === "zopiclona" || med.id === "eszopiclona") {
+        return {
+          ...blackB1,
+          summary: "Hipnótico sujeito a controle especial com exigência de Notificação de Receita B.",
+          note: "A Anvisa publicou atualização regulatória recente para o enquadramento desses hipnóticos no Brasil.",
+          source: brazilRegulatorySources.hipnoticos2024
+        };
+      }
+
+      if (["antidepressant", "antipsychotic", "mood-stabilizer"].includes(med.class)) {
+        return redControlled;
+      }
+
+      if (med.class === "anxiolytic") {
+        return med.id === "buspirona" ? redControlled : redPrescription;
+      }
+
+      if (med.class === "hypnotic") {
+        return {
+          ...blackB1,
+          source: brazilRegulatorySources.hipnoticos2024
+        };
+      }
+
+      if (med.class === "stimulant") {
+        return redControlled;
+      }
+
+      return redPrescription;
+    }
+
+    function normalizeMedicationsForBrazil() {
+      medications.forEach(med => {
+        if (med.warnings?.blackBoxWarning && !med.warnings.specialClinicalAlert) {
+          med.warnings.specialClinicalAlert = med.warnings.blackBoxWarning;
+        }
+
+        if (med.warnings?.blackBoxWarning) {
+          delete med.warnings.blackBoxWarning;
+        }
+
+        med.regulatory = buildBrazilianRegulatoryProfile(med);
+      });
+    }
+
+    normalizeMedicationsForBrazil();
+
+    const medicationClasses = [
+      { id: "all", name: "Todos", icon: "💊" },
+      { id: "antidepressant", name: "Antidepressivos", icon: "🧠" },
+      { id: "anxiolytic", name: "Ansiolíticos", icon: "💚" },
+      { id: "antipsychotic", name: "Antipsicóticos", icon: "🛡️" },
+      { id: "mood-stabilizer", name: "Estabilizadores", icon: "⚖️" },
+      { id: "stimulant", name: "TDAH e Estimulantes", icon: "⚡" },
+      { id: "hypnotic", name: "Hipnóticos", icon: "🌙" }
+    ];
+
+    // ============================================
+    // CONSULTATION QUESTIONS
+    // ============================================
+    const consultationQuestions = [
+      {
+        id: "safety-check",
+        category: "safety",
+        text: "Você está tendo pensamentos de se machucar ou pensamentos suicidas?",
+        helpText: "Sua segurança é nossa prioridade. Responda honestamente.",
+        type: "single",
+        options: [
+          { id: "yes-active", label: "Sim, estou tendo esses pensamentos agora", emergency: true },
+          { id: "yes-past", label: "Tive recentemente, mas não agora" },
+          { id: "no", label: "Não estou tendo esses pensamentos" }
+        ]
+      },
+      {
+        id: "main-concerns",
+        category: "symptoms",
+        text: "Quais são suas principais queixas atualmente?",
+        helpText: "Selecione todas que se aplicam",
+        type: "multiple",
+        options: [
+          { id: "sad-mood", label: "Tristeza persistente", icon: "☁️" },
+          { id: "anxiety", label: "Ansiedade ou preocupação excessiva", icon: "😰" },
+          { id: "panic", label: "Ataques de pânico", icon: "⚡" },
+          { id: "sleep", label: "Problemas de sono", icon: "🌙" },
+          { id: "focus", label: "Dificuldade de concentração", icon: "🎯" },
+          { id: "energy", label: "Falta de energia", icon: "🔋" },
+          { id: "mood-swings", label: "Oscilações de humor", icon: "📈" },
+          { id: "irritability", label: "Irritabilidade", icon: "🔥" }
+        ]
+      },
+      {
+        id: "symptom-duration",
+        category: "details",
+        text: "Há quanto tempo você experimenta esses sintomas?",
+        type: "single",
+        options: [
+          { id: "days", label: "Menos de 2 semanas" },
+          { id: "weeks", label: "2 a 4 semanas" },
+          { id: "months", label: "1 a 6 meses" },
+          { id: "long", label: "Mais de 6 meses" }
+        ]
+      },
+      {
+        id: "severity",
+        category: "details",
+        text: "O quanto esses sintomas afetam sua vida diária?",
+        helpText: "1 = Minimamente / 5 = Completamente incapacitante",
+        type: "scale",
+        options: [
+          { id: "1", label: "1" },
+          { id: "2", label: "2" },
+          { id: "3", label: "3" },
+          { id: "4", label: "4" },
+          { id: "5", label: "5" }
+        ]
+      },
+      {
+        id: "previous-treatment",
+        category: "history",
+        text: "Você já fez tratamento psiquiátrico antes?",
+        type: "single",
+        options: [
+          { id: "never", label: "Nunca" },
+          { id: "current", label: "Sim, estou em tratamento atualmente" },
+          { id: "past-success", label: "Sim, no passado, com bons resultados" },
+          { id: "past-failed", label: "Sim, no passado, sem sucesso" }
+        ]
+      },
+      {
+        id: "medical-conditions",
+        category: "history",
+        text: "Você tem alguma dessas condições de saúde?",
+        helpText: "Importante para identificar contraindicações",
+        type: "multiple",
+        options: [
+          { id: "cardiac", label: "Problemas cardíacos" },
+          { id: "liver", label: "Problemas hepáticos" },
+          { id: "kidney", label: "Problemas renais" },
+          { id: "thyroid", label: "Problemas de tireoide" },
+          { id: "diabetes", label: "Diabetes" },
+          { id: "epilepsy", label: "Epilepsia" },
+          { id: "pregnancy", label: "Gravidez ou amamentação" },
+          { id: "none", label: "Nenhuma das acima" }
+        ]
+      },
+      {
+        id: "side-effect-concerns",
+        category: "preferences",
+        text: "Quais efeitos colaterais você mais gostaria de evitar?",
+        helpText: "Ajuda a identificar opções mais compatíveis",
+        type: "multiple",
+        options: [
+          { id: "weight-gain", label: "Ganho de peso" },
+          { id: "sexual", label: "Disfunção sexual" },
+          { id: "sedation", label: "Sonolência excessiva" },
+          { id: "insomnia", label: "Insônia" },
+          { id: "nausea", label: "Náusea" }
+        ]
+      }
+    ];
+
+    // ============================================
+    // STATE MANAGEMENT
+    // ============================================
+    let currentSection = 'home';
+    let selectedClass = 'all';
+    let consultationStep = 0;
+    let consultationAnswers = {};
+
+    // ============================================
+    // NAVIGATION FUNCTIONS
+    // ============================================
+    function showHome() {
+      hideAllSections();
+      document.getElementById('home-section').classList.remove('hidden');
+      updateNavigation('home');
+      currentSection = 'home';
+    }
+
+    function showWiki() {
+      hideAllSections();
+      document.getElementById('wiki-section').classList.remove('hidden');
+      updateNavigation('wiki');
+      currentSection = 'wiki';
+      renderClassFilters();
+      renderMedications();
+    }
+
+    function showConsultation() {
+      hideAllSections();
+      document.getElementById('consultation-section').classList.remove('hidden');
+      updateNavigation('consultation');
+      currentSection = 'consultation';
+      consultationStep = 0;
+      consultationAnswers = {};
+      renderConsultationStep();
+    }
+
+    function hideAllSections() {
+      document.getElementById('home-section').classList.add('hidden');
+      document.getElementById('wiki-section').classList.add('hidden');
+      document.getElementById('consultation-section').classList.add('hidden');
+    }
+
+    function updateNavigation(section) {
+      const navWiki = document.getElementById('nav-wiki');
+      const navConsult = document.getElementById('nav-consultation');
+      
+      navWiki.className = 'px-4 py-2 rounded-lg text-sm font-medium transition-all ' + 
+        (section === 'wiki' ? 'bg-blue-100 text-blue-700' : 'hover:bg-slate-100 text-slate-600');
+      navConsult.className = 'px-4 py-2 rounded-lg text-sm font-medium transition-all ' + 
+        (section === 'consultation' ? 'bg-teal-100 text-teal-700' : 'hover:bg-slate-100 text-slate-600');
+    }
+
+    // ============================================
+    // WIKI FUNCTIONS
+    // ============================================
+    function renderClassFilters() {
+      const container = document.getElementById('class-filters');
+      container.innerHTML = medicationClasses.map(cls => `
+        <button 
+          onclick="filterByClass('${cls.id}')"
+          class="px-4 py-2 rounded-full text-sm font-medium transition-all ${
+            selectedClass === cls.id 
+              ? 'bg-blue-600 text-white' 
+              : 'bg-white border border-slate-200 text-slate-600 hover:border-blue-300'
+          }">
+          ${cls.icon} ${cls.name}
+        </button>
+      `).join('');
+    }
+
+    function filterByClass(classId) {
+      selectedClass = classId;
+      renderClassFilters();
+      renderMedications();
+    }
+
+    function filterMedications() {
+      renderMedications();
+    }
+
+    function renderMedications() {
+      const searchTerm = document.getElementById('wiki-search').value.toLowerCase();
+      const container = document.getElementById('medications-grid');
+      
+      let filtered = medications.filter(med => {
+        const matchesClass = selectedClass === 'all' || med.class === selectedClass;
+        const regulatorySearch = [
+          med.regulatory?.tarja,
+          med.regulatory?.list,
+          med.regulatory?.prescription,
+          med.regulatory?.summary,
+          med.regulatory?.note
+        ].filter(Boolean).join(' ').toLowerCase();
+
+        const matchesSearch = !searchTerm || 
+          med.genericName.toLowerCase().includes(searchTerm) ||
+          med.brandNames.some(b => b.toLowerCase().includes(searchTerm)) ||
+          med.subclass.toLowerCase().includes(searchTerm) ||
+          med.indications.primary.some(i => i.toLowerCase().includes(searchTerm)) ||
+          regulatorySearch.includes(searchTerm);
+        return matchesClass && matchesSearch;
+      });
+
+      container.innerHTML = filtered.map(med => `
+        <div onclick="showMedicationDetail('${med.id}')" 
+          class="bg-white rounded-xl p-5 border border-slate-200 hover:border-blue-300 hover:shadow-lg transition-all cursor-pointer group">
+          <div class="flex items-start justify-between mb-3">
+            <div>
+              <h3 class="font-semibold text-lg text-slate-800 group-hover:text-blue-600 capitalize">
+                ${med.genericName}
+              </h3>
+              <p class="text-sm text-slate-500">${med.brandNames.slice(0, 2).join(', ')}</p>
+            </div>
+            <span class="text-2xl">💊</span>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-medium">${getClassName(med.class)}</span>
+            <span class="px-2 py-1 bg-blue-50 text-blue-600 rounded-full text-xs">${med.subclass}</span>
+            ${renderRegulatoryChip(med.regulatory)}
+          </div>
+          <p class="text-sm text-slate-600 line-clamp-2 mb-3">${med.mechanism.summary}</p>
+          <div class="flex items-center gap-4 text-xs text-slate-500 flex-wrap">
+            <span class="flex items-center gap-1">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+              ${med.practical.onsetTime}
+            </span>
+            <span>${med.regulatory?.prescription || ''}</span>
+          </div>
+        </div>
+      `).join('');
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-12">
+            <span class="text-4xl mb-4 block">🔍</span>
+            <p class="text-slate-600">Nenhum medicamento encontrado para sua busca.</p>
+          </div>
+        `;
+      }
+    }
+
+    function getClassName(classId) {
+      const cls = medicationClasses.find(c => c.id === classId);
+      return cls ? cls.name : classId;
+    }
+
+    function capitalizeLabel(value) {
+      if (!value) return '';
+      return value.charAt(0).toUpperCase() + value.slice(1);
+    }
+
+    function getTarjaTheme(tarja) {
+      const themes = {
+        preta: {
+          badge: 'bg-slate-900 text-white',
+          panel: 'bg-slate-900/5 border-slate-300',
+          title: 'text-slate-900'
+        },
+        vermelha: {
+          badge: 'bg-red-100 text-red-700',
+          panel: 'bg-red-50 border-red-200',
+          title: 'text-red-800'
+        },
+        amarela: {
+          badge: 'bg-amber-100 text-amber-800',
+          panel: 'bg-amber-50 border-amber-200',
+          title: 'text-amber-800'
+        }
+      };
+
+      return themes[tarja] || themes.vermelha;
+    }
+
+    function renderRegulatoryChip(regulatory) {
+      if (!regulatory?.tarja) return '';
+      const theme = getTarjaTheme(regulatory.tarja);
+      return `<span class="px-2 py-1 rounded-full text-xs font-medium ${theme.badge}">Tarja ${capitalizeLabel(regulatory.tarja)}</span>`;
+    }
+
+    function renderRegulatoryPanel(med) {
+      const regulatory = med.regulatory;
+      if (!regulatory) return '';
+
+      const theme = getTarjaTheme(regulatory.tarja);
+
+      return `
+        <div class="rounded-xl border p-4 ${theme.panel}">
+          <h4 class="font-semibold ${theme.title} flex items-center gap-2 mb-3">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+            </svg>
+            Controle regulatório no Brasil
+          </h4>
+          <div class="flex flex-wrap gap-2 mb-3">
+            <span class="px-3 py-1 rounded-full text-xs font-semibold ${theme.badge}">Tarja ${capitalizeLabel(regulatory.tarja)}</span>
+            ${regulatory.list && regulatory.list !== 'prescrição' ? `<span class="px-3 py-1 bg-white/70 text-slate-700 rounded-full text-xs font-medium">Lista ${regulatory.list}</span>` : ''}
+          </div>
+          <div class="space-y-2 text-sm text-slate-700">
+            <p><strong>Receita:</strong> ${regulatory.prescription}</p>
+            <p><strong>Retenção:</strong> ${regulatory.retention}</p>
+            <p>${regulatory.summary}</p>
+            ${regulatory.note ? `<p class="text-slate-600"><strong>Nota regulatória:</strong> ${regulatory.note}</p>` : ''}
+            <p class="text-xs text-slate-500"><strong>Base consultada:</strong> ${regulatory.source}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function showMedicationDetail(medId) {
+      const med = medications.find(m => m.id === medId);
+      if (!med) return;
+
+      const modal = document.getElementById('medication-modal');
+      const content = document.getElementById('medication-modal-content');
+
+      content.innerHTML = `
+        <div class="sticky top-0 bg-white border-b border-slate-200 p-4 flex items-center justify-between">
+          <h2 class="text-xl font-bold capitalize">${med.genericName}</h2>
+          <button onclick="closeMedicationModal()" class="p-2 hover:bg-slate-100 rounded-lg">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+
+        <div class="p-6 space-y-6">
+          <!-- Header Info -->
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">${getClassName(med.class)}</span>
+            <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-sm">${med.subclass}</span>
+            ${renderRegulatoryChip(med.regulatory)}
+          </div>
+          <p class="text-slate-600">${med.brandNames.join(', ')}</p>
+
+          ${renderRegulatoryPanel(med)}
+
+          ${med.warnings.specialClinicalAlert ? `
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+              <h4 class="font-semibold text-amber-800 flex items-center gap-2 mb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                </svg>
+                Ponto clínico de atenção
+              </h4>
+              <p class="text-amber-700 text-sm">${med.warnings.specialClinicalAlert}</p>
+            </div>
+          ` : ''}
+
+          <!-- Mechanism -->
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">🧬</span> Mecanismo de Ação
+            </h3>
+            <p class="text-slate-600 mb-2">${med.mechanism.detailed}</p>
+            <div class="flex flex-wrap gap-2">
+              ${med.mechanism.neurotransmitters.map(n => `
+                <span class="px-2 py-1 bg-purple-50 text-purple-700 rounded text-xs">${n}</span>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Indications -->
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">✅</span> Indicações
+            </h3>
+            <div class="space-y-2">
+              <div>
+                <span class="text-xs font-medium text-green-600">PRIMÁRIAS:</span>
+                <p class="text-slate-600">${med.indications.primary.join(', ') || 'Não especificadas nesta versão educacional.'}</p>
+              </div>
+              <div>
+                <span class="text-xs font-medium text-blue-600">SECUNDÁRIAS:</span>
+                <p class="text-slate-600">${med.indications.secondary.join(', ') || 'Não especificadas.'}</p>
+              </div>
+              <div>
+                <span class="text-xs font-medium text-slate-500">OFF-LABEL:</span>
+                <p class="text-slate-500 text-sm">${med.indications.offLabel.join(', ') || 'Não listadas.'}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Side Effects -->
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">⚠️</span> Efeitos Colaterais
+            </h3>
+            <div class="space-y-2 text-sm">
+              <div class="bg-slate-50 rounded-lg p-3">
+                <span class="font-medium text-slate-700">Comuns (>10%):</span>
+                <p class="text-slate-600">${med.effects.sideEffects.common.join(', ')}</p>
+              </div>
+              <div class="bg-amber-50 rounded-lg p-3">
+                <span class="font-medium text-amber-700">Ocasionais (1-10%):</span>
+                <p class="text-amber-600">${med.effects.sideEffects.occasional.join(', ')}</p>
+              </div>
+              <div class="bg-red-50 rounded-lg p-3">
+                <span class="font-medium text-red-700">Graves:</span>
+                <p class="text-red-600">${med.effects.sideEffects.serious.join(', ')}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practical Info -->
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">📋</span> Informações Práticas
+            </h3>
+            <div class="grid grid-cols-2 gap-3 text-sm">
+              <div class="bg-slate-50 rounded-lg p-3">
+                <span class="text-slate-500">Início do efeito:</span>
+                <p class="font-medium">${med.practical.onsetTime}</p>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3">
+                <span class="text-slate-500">Efeito pleno:</span>
+                <p class="font-medium">${med.practical.fullEffectTime}</p>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3">
+                <span class="text-slate-500">Meia-vida:</span>
+                <p class="font-medium">${med.practical.halfLife}</p>
+              </div>
+              <div class="bg-slate-50 rounded-lg p-3">
+                <span class="text-slate-500">Melhor horário:</span>
+                <p class="font-medium">${med.practical.bestTimeToTake}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clinical Profile -->
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">📊</span> Perfil Clínico
+            </h3>
+            <div class="space-y-2">
+              ${renderProfileBar('Sedação', med.clinicalProfile.sedation)}
+              ${renderProfileBar('Ativação', med.clinicalProfile.activation)}
+              ${renderProfileBar('Ganho de peso', med.clinicalProfile.weightGain)}
+              ${renderProfileBar('Disf. sexual', med.clinicalProfile.sexualDysfunction)}
+            </div>
+          </div>
+
+          <!-- Contraindications -->
+          <div>
+            <h3 class="font-semibold text-slate-800 mb-2 flex items-center gap-2">
+              <span class="text-lg">🚫</span> Contraindicações
+            </h3>
+            <ul class="list-disc list-inside text-slate-600 text-sm space-y-1">
+              ${med.warnings.contraindications.map(c => `<li>${c}</li>`).join('')}
+            </ul>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-sm">
+            <p class="text-amber-800">
+              <strong>⚠️ Aviso:</strong> Estas informações são educacionais. Nunca inicie, altere ou interrompa medicações sem orientação de um médico psiquiatra.
+            </p>
+          </div>
+        </div>
+      `;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderProfileBar(label, value) {
+      const colors = ['bg-green-500', 'bg-green-400', 'bg-yellow-400', 'bg-orange-400', 'bg-red-500'];
+      return `
+        <div class="flex items-center gap-3">
+          <span class="text-sm text-slate-600 w-24">${label}</span>
+          <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${colors[value-1]} rounded-full" style="width: ${value * 20}%"></div>
+          </div>
+          <span class="text-xs text-slate-500 w-4">${value}</span>
+        </div>
+      `;
+    }
+
+    function closeMedicationModal() {
+      const modal = document.getElementById('medication-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ============================================
+    // CONSULTATION FUNCTIONS
+    // ============================================
+    function renderConsultationStep() {
+      const container = document.getElementById('consultation-content');
+      
+      if (consultationStep >= consultationQuestions.length) {
+        renderResults();
+        return;
+      }
+
+      const question = consultationQuestions[consultationStep];
+      const progress = ((consultationStep + 1) / consultationQuestions.length) * 100;
+      const currentAnswer = consultationAnswers[question.id];
+
+      container.innerHTML = `
+        <div class="max-w-2xl mx-auto slide-up">
+          <!-- Progress -->
+          <div class="mb-8">
+            <div class="flex justify-between text-sm text-slate-500 mb-2">
+              <span>Pergunta ${consultationStep + 1} de ${consultationQuestions.length}</span>
+              <span>${Math.round(progress)}% completo</span>
+            </div>
+            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+              <div class="h-full bg-gradient-to-r from-teal-500 to-blue-500 rounded-full transition-all duration-500" style="width: ${progress}%"></div>
+            </div>
+          </div>
+
+          <!-- Question Card -->
+          <div class="bg-white rounded-2xl shadow-lg p-6 mb-6">
+            <span class="px-3 py-1 bg-teal-100 text-teal-700 rounded-full text-xs font-medium mb-4 inline-block">
+              ${getCategoryLabel(question.category)}
+            </span>
+            <h2 class="text-xl font-semibold text-slate-800 mb-2">${question.text}</h2>
+            ${question.helpText ? `
+              <p class="text-slate-500 text-sm flex items-center gap-1 mb-4">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+                ${question.helpText}
+              </p>
+            ` : ''}
+
+            <!-- Options -->
+            <div class="space-y-3 mt-6">
+              ${question.type === 'single' ? renderSingleOptions(question, currentAnswer) : ''}
+              ${question.type === 'multiple' ? renderMultipleOptions(question, currentAnswer) : ''}
+              ${question.type === 'scale' ? renderScaleOptions(question, currentAnswer) : ''}
+            </div>
+          </div>
+
+          <!-- Navigation -->
+          <div class="flex justify-between">
+            <button 
+              onclick="previousStep()"
+              ${consultationStep === 0 ? 'disabled' : ''}
+              class="px-5 py-2.5 rounded-xl border border-slate-200 font-medium transition-all
+                ${consultationStep === 0 ? 'opacity-50 cursor-not-allowed' : 'hover:bg-slate-50'}">
+              ← Anterior
+            </button>
+            <button 
+              onclick="nextStep()"
+              id="next-btn"
+              class="px-5 py-2.5 rounded-xl bg-teal-600 text-white font-medium hover:bg-teal-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed">
+              ${consultationStep === consultationQuestions.length - 1 ? 'Ver Resultados' : 'Próxima →'}
+            </button>
+          </div>
+        </div>
+      `;
+
+      updateNextButton();
+    }
+
+    function renderSingleOptions(question, currentAnswer) {
+      return question.options.map(opt => `
+        <label class="flex items-start gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all
+          ${currentAnswer === opt.id ? 'border-teal-500 bg-teal-50' : 'border-slate-200 hover:border-teal-300'}">
+          <input type="radio" name="${question.id}" value="${opt.id}" 
+            ${currentAnswer === opt.id ? 'checked' : ''}
+            onchange="setAnswer('${question.id}', '${opt.id}', ${opt.emergency || false})"
+            class="mt-1 w-4 h-4 text-teal-600">
+          <div>
+            <p class="font-medium text-slate-800">${opt.label}</p>
+          </div>
+        </label>
+      `).join('');
+    }
+
+    function renderMultipleOptions(question, currentAnswer) {
+      const selected = currentAnswer || [];
+      return question.options.map(opt => `
+        <label class="flex items-center gap-3 p-4 rounded-xl border-2 cursor-pointer transition-all
+          ${selected.includes(opt.id) ? 'border-teal-500 bg-teal-50' : 'border-slate-200 hover:border-teal-300'}">
+          <input type="checkbox" value="${opt.id}" 
+            ${selected.includes(opt.id) ? 'checked' : ''}
+            onchange="toggleMultiAnswer('${question.id}', '${opt.id}')"
+            class="w-5 h-5 text-teal-600 rounded">
+          <span class="text-lg">${opt.icon || ''}</span>
+          <p class="font-medium text-slate-800">${opt.label}</p>
+        </label>
+      `).join('');
+    }
+
+    function renderScaleOptions(question, currentAnswer) {
+      return `
+        <div class="flex justify-between gap-2">
+          ${question.options.map(opt => `
+            <button 
+              onclick="setAnswer('${question.id}', '${opt.id}')"
+              class="flex-1 py-4 rounded-xl font-bold text-lg transition-all
+                ${currentAnswer === opt.id 
+                  ? 'bg-teal-600 text-white' 
+                  : 'bg-slate-100 text-slate-600 hover:bg-teal-100'}">
+              ${opt.label}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function getCategoryLabel(category) {
+      const labels = {
+        'safety': '🛡️ Segurança',
+        'symptoms': '📋 Sintomas',
+        'details': '🔍 Detalhes',
+        'history': '📜 Histórico',
+        'preferences': '⚙️ Preferências'
+      };
+      return labels[category] || category;
+    }
+
+    function setAnswer(questionId, value, isEmergency = false) {
+      consultationAnswers[questionId] = value;
+      
+      if (isEmergency) {
+        showEmergencyModal();
+      }
+      
+      renderConsultationStep();
+    }
+
+    function toggleMultiAnswer(questionId, value) {
+      if (!consultationAnswers[questionId]) {
+        consultationAnswers[questionId] = [];
+      }
+      
+      const index = consultationAnswers[questionId].indexOf(value);
+      if (index > -1) {
+        consultationAnswers[questionId].splice(index, 1);
+      } else {
+        consultationAnswers[questionId].push(value);
+      }
+      
+      updateNextButton();
+    }
+
+    function updateNextButton() {
+      const question = consultationQuestions[consultationStep];
+      const answer = consultationAnswers[question.id];
+      const btn = document.getElementById('next-btn');
+      
+      if (btn) {
+        const hasAnswer = answer && (Array.isArray(answer) ? answer.length > 0 : true);
+        btn.disabled = !hasAnswer;
+      }
+    }
+
+    function nextStep() {
+      if (consultationStep < consultationQuestions.length) {
+        consultationStep++;
+        renderConsultationStep();
+      }
+    }
+
+    function previousStep() {
+      if (consultationStep > 0) {
+        consultationStep--;
+        renderConsultationStep();
+      }
+    }
+
+    function showEmergencyModal() {
+      const modal = document.getElementById('emergency-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEmergencyModal() {
+      const modal = document.getElementById('emergency-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // ============================================
+    // RESULTS GENERATION
+    // ============================================
+    function renderResults() {
+      const container = document.getElementById('consultation-content');
+      const results = generateRecommendations();
+
+      container.innerHTML = `
+        <div class="max-w-3xl mx-auto slide-up">
+          <!-- Disclaimer -->
+          <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 mb-6">
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-amber-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+              <p class="text-amber-800">
+                <strong>Importante:</strong> Estas informações são apenas educacionais. 
+                Apenas um médico psiquiatra pode avaliar seu caso, fazer diagnóstico e prescrever medicamentos. 
+                Não inicie, altere ou interrompa medicações sem orientação profissional.
+              </p>
+            </div>
+          </div>
+
+          <!-- Header -->
+          <div class="text-center mb-8">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Medicamentos Potencialmente Relevantes</h2>
+            <p class="text-slate-600">
+              Com base nas suas respostas, estas classes de medicamentos são frequentemente consideradas para perfis semelhantes ao seu.
+            </p>
+          </div>
+
+          <!-- Results Cards -->
+          <div class="space-y-4 mb-8">
+            ${results.map((result, index) => `
+              <div class="bg-white rounded-xl border-2 ${index === 0 ? 'border-teal-400' : 'border-slate-200'} p-5 hover:shadow-md transition-all">
+                <div class="flex items-start justify-between mb-4">
+                  <div>
+                    <div class="flex items-center gap-2 mb-1">
+                      ${index === 0 ? '<span class="px-2 py-0.5 bg-teal-500 text-white rounded-full text-xs font-medium">Mais Relevante</span>' : ''}
+                      <span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-full text-xs">${getClassName(result.medication.class)}</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-slate-800 capitalize">${result.medication.genericName}</h3>
+                    <p class="text-sm text-slate-500">${result.medication.brandNames.join(', ')}</p>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-2xl font-bold text-teal-600">${result.score}%</div>
+                    <p class="text-xs text-slate-500">compatibilidade</p>
+                  </div>
+                </div>
+
+                <!-- Reasons -->
+                <div class="mb-4">
+                  <h4 class="text-sm font-medium text-green-700 flex items-center gap-1 mb-2">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                      <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                    </svg>
+                    Por que pode ser considerado:
+                  </h4>
+                  <ul class="space-y-1">
+                    ${result.reasons.map(r => `
+                      <li class="text-sm text-slate-600 flex items-start gap-2">
+                        <span class="text-green-500 mt-1">•</span>${r}
+                      </li>
+                    `).join('')}
+                  </ul>
+                </div>
+
+                <!-- Warnings -->
+                ${result.warnings.length > 0 ? `
+                  <div class="mb-4">
+                    <h4 class="text-sm font-medium text-amber-700 flex items-center gap-1 mb-2">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                      </svg>
+                      Pontos de atenção:
+                    </h4>
+                    <ul class="space-y-1">
+                      ${result.warnings.map(w => `
+                        <li class="text-sm text-amber-600 flex items-start gap-2">
+                          <span class="mt-1">•</span>${w}
+                        </li>
+                      `).join('')}
+                    </ul>
+                  </div>
+                ` : ''}
+
+                <button onclick="showMedicationDetail('${result.medication.id}')" 
+                  class="w-full py-2.5 border border-slate-200 rounded-lg text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                  Ver informações completas na Wiki
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Next Steps -->
+          <div class="bg-gradient-to-r from-teal-50 to-blue-50 rounded-xl p-6 border border-teal-200 mb-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-teal-100 rounded-full flex items-center justify-center flex-shrink-0">
+                <svg class="w-6 h-6 text-teal-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="font-semibold text-slate-800 mb-2">Próximo Passo Recomendado</h3>
+                <p class="text-sm text-slate-600 mb-4">
+                  Leve essas informações para uma consulta com um psiquiatra. Ele poderá avaliar seu caso completo, 
+                  considerar fatores que esta ferramenta não consegue avaliar, e prescrever o tratamento mais adequado para você.
+                </p>
+                <div class="flex gap-3">
+                  <button onclick="showConsultation()" class="px-4 py-2 border border-slate-200 rounded-lg text-sm font-medium hover:bg-white transition-all">
+                    Refazer Consulta
+                  </button>
+                  <button onclick="showWiki()" class="px-4 py-2 bg-teal-600 text-white rounded-lg text-sm font-medium hover:bg-teal-700 transition-all">
+                    Explorar Wiki
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Footer Note -->
+          <div class="text-center text-sm text-slate-500 p-4 border-t border-slate-200">
+            <p>
+              Esta análise é baseada em diretrizes gerais de psicofarmacologia e não substitui avaliação clínica individualizada. 
+              Fatores como exames laboratoriais, histórico familiar, comorbidades e preferências pessoais devem ser discutidos com seu médico.
+            </p>
+          </div>
+        </div>
+      `;
+    }
+
+    function generateRecommendations() {
+      const concerns = consultationAnswers['main-concerns'] || [];
+      const sideEffectConcerns = consultationAnswers['side-effect-concerns'] || [];
+      const medicalConditions = consultationAnswers['medical-conditions'] || [];
+      const severity = parseInt(consultationAnswers['severity']) || 3;
+
+      return medications
+        .map(med => {
+          let score = 50;
+          const reasons = [];
+          const warnings = [];
+
+          // Score based on symptoms
+          if (concerns.includes('sad-mood') && med.indications.primary.some(i => i.toLowerCase().includes('depress'))) {
+            score += 20;
+            reasons.push('Indicado para depressão');
+          }
+          if (concerns.includes('anxiety') && med.indications.primary.some(i => i.toLowerCase().includes('ansiedade') || i.toLowerCase().includes('tag'))) {
+            score += 15;
+            reasons.push('Eficaz para ansiedade');
+          }
+          if (concerns.includes('panic') && med.indications.primary.some(i => i.toLowerCase().includes('pânico'))) {
+            score += 18;
+            reasons.push('Indicado para transtorno do pânico');
+          }
+          if (concerns.includes('sleep') && med.clinicalProfile.sedation >= 4) {
+            score += 10;
+            reasons.push('Pode ajudar com problemas de sono');
+          }
+          if (concerns.includes('energy') && med.clinicalProfile.activation >= 3) {
+            score += 8;
+            reasons.push('Perfil mais ativador');
+          }
+          if (concerns.includes('mood-swings') && med.class === 'mood-stabilizer') {
+            score += 20;
+            reasons.push('Indicado para oscilações de humor');
+          }
+
+          // Penalize based on side effect concerns
+          if (sideEffectConcerns.includes('weight-gain') && med.clinicalProfile.weightGain >= 4) {
+            score -= 15;
+            warnings.push('Pode causar ganho de peso significativo');
+          }
+          if (sideEffectConcerns.includes('sexual') && med.clinicalProfile.sexualDysfunction >= 4) {
+            score -= 12;
+            warnings.push('Risco considerável de disfunção sexual');
+          }
+          if (sideEffectConcerns.includes('sedation') && med.clinicalProfile.sedation >= 4) {
+            score -= 10;
+            warnings.push('Pode causar sonolência significativa');
+          }
+          if (sideEffectConcerns.includes('insomnia') && med.clinicalProfile.activation >= 4) {
+            score -= 8;
+            warnings.push('Pode causar insônia');
+          }
+
+          // Medical conditions
+          if (medicalConditions.includes('cardiac') && med.clinicalProfile.cardiacRisk >= 3) {
+            score -= 20;
+            warnings.push('Atenção com condições cardíacas');
+          }
+          if (medicalConditions.includes('pregnancy') && med.warnings.pregnancyCategory === 'D' || med.warnings.pregnancyCategory === 'X') {
+            score -= 30;
+            warnings.push('Contraindicado na gravidez');
+          }
+          if (medicalConditions.includes('liver') && med.id === 'valproato') {
+            score -= 25;
+            warnings.push('Cuidado com função hepática');
+          }
+
+          // Severity adjustment
+          if (severity >= 4 && med.class === 'antidepressant') {
+            score += 5;
+          }
+
+          // Controle regulatório brasileiro
+          if (med.regulatory?.tarja === 'preta') {
+            warnings.push(`Medicamento de tarja preta no Brasil (${med.regulatory.prescription})`);
+          } else if (med.regulatory?.list === 'C1') {
+            warnings.push('Exige Receita de Controle Especial em 2 vias no Brasil');
+          }
+
+          // Add default reason if empty
+          if (reasons.length === 0) {
+            reasons.push('Opção de tratamento para considerar');
+          }
+
+          return {
+            medication: med,
+            score: Math.min(100, Math.max(0, score)),
+            reasons,
+            warnings
+          };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 5);
+    }
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    document.addEventListener('DOMContentLoaded', () => {
+      showHome();
+    });
+
+    // Close modals on escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeMedicationModal();
+        closeEmergencyModal();
+      }
+    });
+
+    // Close modal on backdrop click
+    document.getElementById('medication-modal').addEventListener('click', (e) => {
+      if (e.target === e.currentTarget) {
+        closeMedicationModal();
+      }
+    });
+  </script>
+</body>
+</html>
